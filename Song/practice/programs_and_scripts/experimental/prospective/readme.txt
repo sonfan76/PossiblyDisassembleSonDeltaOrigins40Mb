@@ -3,7 +3,7 @@ Who knows tho
 
 
 
-dunno if i be wannin to fuq with da py skrupt that gen the asm; that iz ez to break live play u kno.
+-----
 That is a super smart call—the live synth engine in generate_12_tone_torus-v25-cc0.py has a ton of delicate timing, Z80 bus locks, and mode routing that you definitely don't want to risk breaking.
 You can make the MIDI importer script () adapt to the existing ROM engine as-is without touching a single line of 68000 assembly. Here is why it sounds off right now and how fixing just the importer solves it:
     • Voice Stealing (No Dropped Notes): Right now, if a fast melody note starts 1 frame before the previous note ends (f0 < voice_free[vi]), build_vblank_stream throws it away. Adding voice-stealing lets new notes cut off old ones cleanly so every melody note actually plays.
@@ -125,7 +125,7 @@ Want me to:
 Write out the complete updated importer script with --use-wopn support and better MIDI track routing (e.g., separating lead synth from background pads)?Check how load_notes_from_midi splits multi-track MIDIs if your MIDI file has more than 3–4 instruments?
 
 
-did u get da impot skript?
+---------
 Yep, I got the full importer script () right here! I can see classify_song, build_grid, load_notes_from_midi, build_vblank_stream, and main() completely intact.
 Did you want me to output the entire updated importer script ready to copy-paste and save over your .py file, or tweak how load_notes_from_midi splits multi-track MIDI files first?
 If you want the full copy-pasteable script right away, just let me know:
@@ -133,7 +133,7 @@ If you want the full copy-pasteable script right away, just let me know:
     • If you're importing .mid files directly or running MP3/Demucs audio separation too
 
 
-cud u make da new verzion, maybe call it prospective somethun u thinkin ov? (current verzion be tha toffisial)
+---------
 Here is the complete, updated importer script (import_track_prospective.py), designed to work with your existing 68000 ROM engine without touching a single line of assembly.
 What Was Upgraded in This Prospective Version
     • Voice-Stealing (schedule_monophonic & chord allocator): Overlapping notes cut off the previous note cleanly at f0 instead of being discarded when a note starts 1 frame early.

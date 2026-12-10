@@ -106,7 +106,8 @@ chmod +x generate_12_tone_torus-v35-cc0.py
 v155 is a good "audio compare" base: when testing if anything really changed. There are more things after it but it's a good baseline for testing
 
 
-v35 used to be the old PDF baseline but it is now 
+v35 used to be the old PDF baseline but it is now
+
 v271 as more scales were added.
 
 

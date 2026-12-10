@@ -102,19 +102,30 @@ chmod +x generate_12_tone_torus-v35-cc0.py
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Some notes:
+
 v155 is a good "audio compare" base: when testing if anything really changed. There are more things after it but it's a good baseline for testing
+
 v35 used to be the old PDF baseline but it is now v271 as more scales were added.
+
+
 Some commands:
+
 ROM:
+
 python3 generate_12_tone_torus-v300-cc0.py --genesis-asm 12_tone_torus_album_v300_cc0.asm && /opt/BIN/vasmm68k_mot -Fbin -o 12_tone_torus_album_v300_cc0.bin 12_tone_torus_album_v300_cc0.asm && python3 verify_rom.py 12_tone_torus_album_v300_cc0.bin && python3 generate_12_tone_torus-v300-cc0.py --no-album --use-wopn --genesis-asm 12_tone_torus_v300_wopn.asm && /opt/BIN/vasmm68k_mot -Fbin -o 12_tone_torus_v300_wopn.bin 12_tone_torus_v300_wopn.asm && python3 verify_rom.py 12_tone_torus_v300_wopn.bin && python3 generate_12_tone_torus-v300-cc0.py --use-wopn --genesis-asm 12_tone_torus_album_v300_wopn.asm && /opt/BIN/vasmm68k_mot -Fbin -o 12_tone_torus_album_v300_wopn.bin 12_tone_torus_album_v300_wopn.asm && python3 verify_rom.py 12_tone_torus_album_v300_wopn.bin
 
+
 Book:
+
 python3 generate_12_tone_torus-v300-cc0.py --book --theme light --covers-theme grimoire --atlas --atlas-per-page 5 --transitions -o 12_tone_torus_master_grimoire_7pp_140pp-v300.pdf
 (big book)
+
 python3 generate_12_tone_torus-v271-cc0.py --book --theme light --covers-theme grimoire --atlas --atlas-per-page 1 --transitions -o 12_tone_torus_master_grimoire_787pp-v271.pdf
+
 
 Rom again:
 python3 generate_12_tone_torus-v300-cc0.py --no-album --genesis-asm 12t300.asm && /opt/BIN/vasmm68k_mot -Fbin -o 12t300.bin 12t300.asm
+
 
 (linux midi connect after running aconnect gui and plugging in some keyboard (or vkybd))
 bash run_blastem_pc.sh 12_tone_torus_v300_cc0.bin

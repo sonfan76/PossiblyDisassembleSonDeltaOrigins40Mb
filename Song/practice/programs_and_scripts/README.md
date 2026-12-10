@@ -107,7 +107,6 @@ v155 is a good "audio compare" base: when testing if anything really changed. Th
 
 
 v35 used to be the old PDF baseline but it is now 
-
 v271 as more scales were added.
 
 

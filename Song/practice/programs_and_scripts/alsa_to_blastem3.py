@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import re
 import subprocess
 
@@ -42,23 +43,45 @@ def push(mem, base, data):
     mem.seek(base + 0x0160)
     mem.write(head.to_bytes(2, "little"))
 
-mem, base = find_ram()
-print(f"Connected to BlastEm 68k Work RAM @ 0x{base:X}")
-proc = subprocess.Popen(["aseqdump"], stdout=subprocess.PIPE, text=True)
-for line in proc.stdout:
-    if "Clock" in line or "Active Sensing" in line:
-        continue
-    m = re.search(r"Note (on|off)\s+\d+,\s*note\s+(\d+|[A-G][#b]?-?\d+)(?:,\s*velocity\s+(\d+))?", line)
-    if m:
-        kind, tok, vel = m.group(1), m.group(2), int(m.group(3) or 0)
-        note = int(tok) if tok.isdigit() else NOTES[re.match(r"[A-G][#b]?", tok).group(0)] + (int(re.search(r"-?\d+", tok).group(0)) + 1) * 12
-        push(mem, base, [0x90 if (kind == "on" and vel > 0) else 0x80, note, vel])
-    elif "Control change" in line:
-        n = [int(x) for x in re.findall(r"\d+", line)]
-        if len(n) >= 3: push(mem, base, [0xB0, n[1], n[2]])
-    elif "Program change" in line:
-        n = [int(x) for x in re.findall(r"\d+", line)]
-        if len(n) >= 2: push(mem, base, [0xC0, n[1]])
-    elif "Pitch bend" in line:
-        n = [int(x) for x in re.findall(r"-?\d+", line)]
-        if len(n) >= 2: push(mem, base, [0xE0, 0, max(0, min(127, (n[1] + 8192) >> 7))])
+def main():
+    parser = argparse.ArgumentParser(description="ALSA MIDI to BlastEm 68k Work RAM bridge")
+    parser.add_argument(
+        "-v", "--verbose", "--midipeek",
+        dest="midipeek",
+        action="store_true",
+        help="Print incoming ALSA MIDI events to stdout",
+    )
+    args = parser.parse_args()
+
+    mem, base = find_ram()
+    print(f"Connected to BlastEm 68k Work RAM @ 0x{base:X}")
+    proc = subprocess.Popen(["aseqdump"], stdout=subprocess.PIPE, text=True)
+    for line in proc.stdout:
+        if "Clock" in line or "Active Sensing" in line:
+            continue
+        if args.midipeek:
+            print(line, end="", flush=True)
+        m = re.search(r"Note (on|off)\s+(\d+),\s*note\s+(\d+|[A-G][#b]?-?\d+)(?:,\s*velocity\s+(\d+))?", line)
+        if m:
+            kind, ch, tok, vel = m.group(1), int(m.group(2)) & 15, m.group(3), int(m.group(4) or 0)
+            note = int(tok) if tok.isdigit() else NOTES[re.match(r"[A-G][#b]?", tok).group(0)] + (int(re.search(r"-?\d+", tok).group(0)) + 1) * 12
+            push(mem, base, [(0x90 if (kind == "on" and vel > 0) else 0x80) | ch, note, vel])
+            continue
+        m = re.search(r"Control change\s+(\d+),\s*controller\s+(\d+),\s*value\s+(-?\d+)", line)
+        if m:
+            ch, cc, val = int(m.group(1)) & 15, int(m.group(2)) & 127, max(0, min(127, int(m.group(3))))
+            push(mem, base, [0xB0 | ch, cc, val])
+            continue
+        m = re.search(r"Program change\s+(\d+),\s*program\s+(\d+)", line)
+        if m:
+            ch = int(m.group(1)) & 15
+            push(mem, base, [0xC0 | ch, int(m.group(2)) & 127])
+            continue
+        m = re.search(r"Pitch bend\s+(\d+),\s*value\s+(-?\d+)", line)
+        if m:
+            ch = int(m.group(1)) & 15
+            bend = max(-8192, min(8191, int(m.group(2))))
+            push(mem, base, [0xE0 | ch, 0, max(0, min(127, (bend + 8192) >> 7))])
+
+if __name__ == "__main__":
+    main()

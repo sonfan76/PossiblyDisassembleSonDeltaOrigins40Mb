@@ -1,0 +1,56 @@
+================================================================================
+ SEGA GENESIS / MEGA DRIVE — DUAL-CONSOLE LINK CABLE (3-WIRE DE-9 CROSSOVER)
+ CC0 1.0 Public Domain  *  For 12-Tone Torus & M68K Album ROM (v330+)
+ Plug both ends into CONTROLLER PORT 2 (front right port on each console)
+================================================================================
+
+  MASTER CONSOLE (Port 2)                          SLAVE CONSOLE (Port 2)
+  -----------------------                          ----------------------
+  Pin 1  (Up / TX)    --------------------------->  Pin 2  (Down / RX)
+  Pin 2  (Down / CTS) <---------------------------  Pin 1  (Up / READY)
+  Pin 8  (Ground)     <==========================>  Pin 8  (Ground)
+
+  (Leave Pins 3, 4, 5 [+5V], 6, 7, and 9 completely unconnected!)
+
+--------------------------------------------------------------------------------
+ FEMALE DE-9 PLUG PINOUT (LOOKING AT THE FRONT MATING HOLES OF EACH PLUG)
+--------------------------------------------------------------------------------
+
+        Top Row (5 holes):      (1)   (2)   (3)   (4)   (5)
+                                 \     /                 |
+                                  \   /              [+5V DO NOT CONNECT]
+                                   \ /
+        Bottom Row (4 holes):     (6)   (7)   (8)   (9)
+                                               |
+                                             [GND]
+
+--------------------------------------------------------------------------------
+ SOLDER CUP VIEW (LOOKING AT THE BACK OF THE PLUG WHERE YOU SOLDER WIRES)
+--------------------------------------------------------------------------------
+
+        Top Row (5 cups):       (5)   (4)   (3)   (2)   (1)
+        Bottom Row (4 cups):       (9)   (8)   (7)   (6)
+
+================================================================================
+ SOLDERING & SAFETY CHECKLIST
+================================================================================
+ 1. DO NOT CONNECT PIN 5 (+5V):
+    Both consoles supply their own +5V power. Never tie Pin 5 together.
+ 2. REVERSIBLE SYMMETRIC CROSSOVER:
+    Because Pin 1 <-> Pin 2, Pin 2 <-> Pin 1, and Pin 8 <-> Pin 8 is symmetric,
+    either end of the cable works in either console.
+ 3. MULTIMETER CONTINUITY TEST BEFORE PLUGGING IN:
+    - Plug A Pin 1  <->  Plug B Pin 2  : 0 ohms (beep)
+    - Plug A Pin 2  <->  Plug B Pin 1  : 0 ohms (beep)
+    - Plug A Pin 8  <->  Plug B Pin 8  : 0 ohms (beep)
+    - Verify NO short between Pins 1, 2, 5, and 8 on the same plug.
+ 4. CONSOLE SETTINGS (v337+):
+    - MASTER CONSOLE:
+        * Port 1: Controller (or Sega Team Player Multitap for dual-controller)
+        * Port 2: 3-Wire DE-9 Link Cable
+        * Settings Page 3 -> LINK ROLE: MASTER (TX) or MASTER UNISON
+        * Settings Page 3 -> LINK SOURCE: MIDI ONLY, ALL(MIDI+PAD), or PAD ONLY
+    - SLAVE CONSOLE:
+        * Port 2: 3-Wire DE-9 Link Cable
+        * Settings Page 3 -> LINK ROLE: SLAVE (RX)
+================================================================================

@@ -1,0 +1,92 @@
+================================================================================
+12-TONE TORUS & M68K ALBUM ROM (v340+)
+OPTIONAL EXPANSION PORT LINK ($400000) & SLAVE STUB ROM GUIDE
+Dedicated to the Public Domain under CC0 1.0 Universal
+================================================================================
+
+1. WHICH LINK SHOULD MOST USERS USE? (READ THIS FIRST!)
+--------------------------------------------------------------------------------
+  * LEAVE "EXP PORT LINK" SET TO "OFF (DEFAULT)" ON PAGE 3 FOR NORMAL PLAY!
+  * Almost everyone should use the standard Dual-Genesis Link on Page 3:
+      - LINK ROLE: MASTER (TX) / MASTER UNISON / SLAVE (RX)
+      - Connected via a simple 3-wire Port 2 DE-9 controller cable (real
+        hardware) or BlastEm IPC (`./start_dual_genesis.py` on Linux).
+      - The Port 2 DE-9 & BlastEm IPC link is 100% untouched in v340 and works
+        without opening the side expansion cover or building cartridge hardware.
+  * IS IT SAFE IF SOMEONE ACCIDENTALLY TURNS "EXP PORT LINK" ON?
+      - YES, 100% HARMLESS.
+      - On emulators (BlastEm, Genesis Plus GX, etc.) or real hardware with an
+        empty expansion slot, $400000-$7FFFFF reads as open-bus ($FF).
+      - v340 checks `(status & $81) == $01` (bit 7 = 0, bit 0 = 1) before
+        reading any byte, so open-bus $FF is skipped in 2 instructions with
+        zero hangs, zero phantom notes, and zero audio/video interference.
+      - Note: Only set Console 2 to SLAVE (RX) + BUS HOLD (YM) if you actually
+        want Console 2's 68000 to execute `stop #$2700` (which halts Console 2
+        until Reset so Console 1 can drive its YM2612 over the bus).
+
+
+2. ALL 3 EXPANSION PORT MODES EXPLAINED (PAGE 3 -> "EXP PORT LINK")
+--------------------------------------------------------------------------------
+  Page 3 Row 42 ("EXP PORT LINK") cycles through 3 modes ($FF02BA):
+
+  [0] OFF (DEFAULT)
+      - Zero reads or writes to $400000-$7FFFFF.
+      - Identical to v339 behavior. Use this for solo play, Port 2 DE-9
+        serial link cables, and BlastEm IPC sessions.
+
+  [1] LATCH $400000  (Option 1: External 74-Series Latch / Cartridge Board)
+      - BOTH consoles run the full 12-Tone Torus ROM at full 60 Hz speed with
+        live 11-voice split-screen Torus/Strip visuals on BOTH TVs!
+      - Hardware required: A small 74HC574 + 74HC245 latch/buffer board wired
+        to the 28-pin side Expansion Port (!CE_0, $400000-$7FFFFF) or the
+        Cartridge Slot (!TIME, $A13000-$A130FF).
+      - Protocol:
+          * Master TX: Writes outgoing link byte to $400000 (EXP_LINK_PORT).
+          * Slave RX:  Polls $400002 (EXP_LINK_STAT). When bit 0 == 1 and
+                       bit 7 == 0 (RX byte ready), reads data byte from
+                       $400000 and feeds it into ProcessMIDIByte (up to 16
+                       bytes per VBlank frame).
+
+  [2] BUS HOLD (YM)  (Options 2 & 3: Zero-Chip Direct YM2612 Bus-Mastering)
+      - Lets Console 1 write directly into Console 2's YM2612 sound chip
+        mapped into Console 1's $400000 expansion window ($404000..$404003),
+        giving you true hardware dual-YM2612 unison with ZERO external latch
+        chips (only bus-arbitration wiring between the two expansion ports).
+      - On Console 1 (Master): Set LINK ROLE = MASTER UNISON and EXP PORT LINK
+        = BUS HOLD (YM). Every YM2612 register write ($A04000..$A04003) is
+        mirrored in lockstep to $404000..$404003.
+      - On Console 2 (Target): Choose either Option 2 or Option 3 below!
+3. OPTION 2 VS. OPTION 3 FOR CONSOLE 2 (IN "BUS HOLD (YM)" MODE)
+--------------------------------------------------------------------------------
+  * OPTION 2 (Same Full ROM on Both Consoles):
+      - Boot the regular 12-Tone Torus ROM on Console 2.
+      - Open Settings -> Page 3 and set:
+          1. LINK ROLE     = SLAVE (RX)
+          2. EXP PORT LINK = BUS HOLD (YM)
+      - Console 2 automatically silences its local audio (`MidiAllNotesOff`),
+        masks interrupts (`move.w #$2700,sr`), and executes `stop #$2700` to
+        park its 68000 cleanly while Console 1 drives Console 2's YM2612.
+      - Press Reset on Console 2 to return to normal operation.
+
+  * OPTION 3 (Tiny Dedicated Slave Stub ROM on Console 2):
+      - Generate and assemble the standalone 512 KB Slave Stub ROM directly
+        from the Python generator script:
+          python3 generate_12_tone_torus-v340-cc0.py --slave-stub-asm slave_stub_v340.asm
+          vasmm68k_mot -Fbin -o slave_stub_v340.bin slave_stub_v340.asm
+      - Flash `slave_stub_v340.bin` onto Console 2's flashcart (or Sega CD RAM
+        cart). At power-on it unlocks TMSS ('SEGA'), halts Z80, mutes YM2612
+        and PSG, displays a deep cobalt-blue READY backdrop on Console 2's TV,
+        and executes `stop #$2700` immediately with zero menu navigation needed.
+
+
+4. HARDWARE SAFETY NOTES (28-PIN SIDE EXPANSION PORT)
+--------------------------------------------------------------------------------
+  * NEVER hot-plug or unplug the side Expansion Port while either console is
+    powered on! Always power both Genesis / Mega Drive units OFF before
+    connecting or disconnecting any expansion-port or cartridge-bus adapter.
+  * In Option 1 (LATCH $400000), the 74HC574/74HC245 latch isolates the two
+    68000 data buses so both CPUs run simultaneously without bus contention.
+  * In Options 2 & 3 (BUS HOLD YM), Console 2's 68000 must be held off the
+    bus (!BR / !BGACK bus arbitration or parked via `stop #$2700` with bus
+    transceivers) before Console 1 drives $404000..$404003.
+================================================================================

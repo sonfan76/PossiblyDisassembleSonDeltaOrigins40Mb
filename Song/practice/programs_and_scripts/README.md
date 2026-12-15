@@ -134,3 +134,44 @@ python3 generate_12_tone_torus-v300-cc0.py --no-album --genesis-asm 12t300.asm &
 * **(linux midi connect after running aconnect gui and plugging in some keyboard (or vkeybd))
 * 
 ./run_blastem_pc.sh 12_tone_torus_v300_cc0.bin
+
+Some more commands:
+#Gen a small book with clear keys (ie the unused black keys get same as unused white keys in the scale so it's... clear):
+
+python3 generate_12_tone_torus-v398-cc0.py --book --theme light --covers-theme grimoire --atlas --atlas-per-page 5 --transitions --piano-uniform-off all -o 12_tone_torus_master_grimoire_7pp_140pp-v398.pdf
+
+
+#take a look
+
+open 12_tone_torus_master_grimoire_7pp_140pp-v398.pdf
+
+
+#make it the correct file name if it's good
+
+mv 12_tone_torus_master_grimoire_7pp_140pp-v398.pdf 12_tone_torus_master_grimoire_5pp_clearkeys_140pp-v398.pdf
+
+
+
+#gen the rom, but just the inbuilt stuff
+
+python3 generate_12_tone_torus-v398-cc0.py --no-album --genesis-asm 12t398.asm && /opt/BIN/vasmm68k_mot -Fbin -o 12t398.bin 12t398.asm
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

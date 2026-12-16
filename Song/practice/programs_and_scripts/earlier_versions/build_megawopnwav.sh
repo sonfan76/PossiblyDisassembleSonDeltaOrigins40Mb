@@ -14,8 +14,8 @@ python3 "generate_12_tone_torus-v${V}-cc0.py" --use-wopn --no-album \
                 patches/gmpatches/Nineko.wopn \
                 patches/tfi_patches_clean.zip \
   --pcm-waves AKWF.zip --max-pcm-waves "${MAX_WAV}" \
-  --genesis-asm "12_tone_torus_v${V}_mega4mb.asm"
+  --genesis-asm "12_tone_torus_v${V}_megamb.asm"
 
-/opt/BIN/vasmm68k_mot -Fbin -o "12_tone_torus_v${V}_mega4mb.bin" "12_tone_torus_v${V}_mega4mb.asm"
-python3 verify_rom.py "12_tone_torus_v${V}_mega4mb.bin"
-blastem "12_tone_torus_v${V}_mega4mb.bin"
+/opt/BIN/vasmm68k_mot -Fbin -o "12_tone_torus_v${V}_megamb.bin" "12_tone_torus_v${V}_megamb.asm"
+python3 verify_rom.py "12_tone_torus_v${V}_megamb.bin"
+blastem "12_tone_torus_v${V}_megamb.bin"

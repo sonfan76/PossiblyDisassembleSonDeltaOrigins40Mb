@@ -1,7 +1,37 @@
-// genesis_midi_teensy2_v2.ino
-// USB MIDI + 5-Pin DIN MIDI -> Sega Genesis Port 2 Bridge (1-Cycle Fast Port Write)
-// Target: PJRC Teensy 2.0 (ATmega32U4, 5V native)
-// Arduino IDE: Tools -> Board: Teensy 2.0 | Tools -> USB Type: MIDI
+// ============================================================================
+// FILE: genesis_midi_teensy2_v2.ino
+// USB Device MIDI + 5-Pin DIN MIDI -> Sega Genesis Port 2 Bridge
+// Target Board: PJRC Teensy 2.0 (ATmega32U4, 5V native)
+//   (NOTE: Teensy 2.0 is a USB Device, not a standalone USB Host. Use USB
+//    via a PC/Pi, or use 5-Pin DIN MIDI IN standalone without a PC.)
+//
+// ARDUINO IDE / TEENSYDUINO SETTINGS:
+//   - Tools -> Board    : Teensy 2.0
+//   - Tools -> USB Type : MIDI  (or Serial + MIDI)
+//
+// SEGA GENESIS ROM SETUP:
+//   - Mode + Start -> PAGE 2 -> PORT 2 MODE : MIDI LOCKED
+//
+// POWER WARNING:
+//   - If running standalone 5-Pin DIN MIDI (no USB), connect Genesis DE-9
+//     Pin 5 (+5V) -> Teensy 5V pin.
+//   - If plugged into a PC via USB, disconnect DE-9 Pin 5 (+5V) unless you
+//     have cut the Teensy 2.0 VUSB-to-5V trace on the underside of the board.
+//
+// SEGA GENESIS PORT 2 (DE-9 FEMALE) WIRING (1-Cycle Fast PORTB Write):
+//   - DE-9 Pin 1 (Up / D0)    -> Pin 0 (PORTB0)
+//   - DE-9 Pin 2 (Down / D1)  -> Pin 1 (PORTB1)
+//   - DE-9 Pin 3 (Left / D2)  -> Pin 2 (PORTB2)
+//   - DE-9 Pin 4 (Right / D3) -> Pin 3 (PORTB3)
+//   - DE-9 Pin 5 (+5V VCC)    -> 5V pin (only when standalone without USB!)
+//   - DE-9 Pin 6 (TL / B)     -> Pin 4 (PORTB4)
+//   - DE-9 Pin 7 (TH / Clock) -> Pin 5 (PORTD0)
+//   - DE-9 Pin 8 (Ground)     -> GND
+//   - DE-9 Pin 9 (TR / Ready) -> Pin 6 (PORTD1)
+//
+// OPTIONAL 5-PIN DIN MIDI IN (6N138 Optocoupler):
+//   - 6N138 Pin 6 -> Teensy 2.0 Pin 7 (RX1) + 4.7k ohm pull-up to +5V
+// ============================================================================
 
 const uint8_t PIN_D0 = 0;   // PORTB0 -> DE-9 Pin 1 (Up)
 const uint8_t PIN_D1 = 1;   // PORTB1 -> DE-9 Pin 2 (Down)
@@ -22,7 +52,7 @@ inline void pushByte(uint8_t b) {
   }
 }
 
-// Updates Teensy 2.0 Pins 0, 1, 2, 3 (PB0..PB3) in 1 CPU cycle (62.5 ns)
+// Updates Teensy 2.0 Pins 0, 1, 2, 3 (PB0..PB3) simultaneously in 1 CPU cycle
 inline void writeNibbleFast(uint8_t nib) {
   PORTB = (PORTB & 0xF0) | (nib & 0x0F);
 }
@@ -83,15 +113,15 @@ void loop() {
     uint8_t hiNib = (b >> 4) & 0x0F;
     uint8_t loNib = b & 0x0F;
 
-    while (!(PIND & _BV(0))) {}   // Wait for Genesis TH=1 (Pin 5 / PD0)
+    while (!(PIND & _BV(0))) {}   // Wait for Genesis TH=1 (Pin 5)
     writeNibbleFast(hiNib);
-    PORTD &= ~_BV(1);             // PIN_TR (Pin 6 / PD1) = LOW (byte ready)
+    PORTD &= ~_BV(1);             // PIN_TR (Pin 6) = LOW (byte ready)
 
     noInterrupts();
     while (PIND & _BV(0)) {}      // Wait for Genesis TH=0
     writeNibbleFast(loNib);       // Present LOW nibble in 1 CPU cycle
     while (!(PIND & _BV(0))) {}   // Wait for Genesis TH=1
-    PORTD |= _BV(1);              // PIN_TR (Pin 6 / PD1) = HIGH (idle)
+    PORTD |= _BV(1);              // PIN_TR (Pin 6) = HIGH (idle)
     interrupts();
   }
 }

@@ -1,11 +1,43 @@
-// genesis_midi_teensy4_usbhost_v2.ino
+// ============================================================================
+// FILE: genesis_midi_teensy4_usbhost_v2.ino
 // Standalone USB MIDI Host -> Sega Genesis Port 2 Bridge (No PC Required!)
-// Target: PJRC Teensy 4.0 or Teensy 4.1 (600 MHz ARM Cortex-M7)
-// WARNING: Teensy 4.x GPIO is 3.3V ONLY! Use a 1.8k/3.3k voltage divider on PIN_TH (Pin 5)!
+// Target Board: PJRC Teensy 4.0 or Teensy 4.1 (600 MHz ARM Cortex-M7, 3.3V Logic)
+//
+// HOW IT WORKS:
+//   - Uses the Teensy 4.0/4.1 dedicated 5-pin USB Host header (5V, D-, D+, GND, GND)
+//     to connect directly to a USB MIDI keyboard, USB MIDI guitar, or USB hub.
+//
+// SEGA GENESIS ROM SETUP:
+//   - Mode + Start -> PAGE 2 -> PORT 2 MODE : MIDI LOCKED
+//
+// CRITICAL 3.3V vs. 5V LEVEL-SHIFTING WARNING:
+//   - Teensy 4.0 and 4.1 GPIO pins are strictly 3.3V ONLY (NOT 5V-tolerant!).
+//   - Genesis DE-9 Pin 7 (TH) outputs 5V TTL. Step it down before Pin 5:
+//       Genesis DE-9 Pin 7 (TH) ---[ 1.8k ohm ]---+---> Teensy Pin 5 (PIN_TH)
+//                                                 |
+//                                            [ 3.3k ohm ]
+//                                                 |
+//                                                GND
+//
+// POWER WARNING:
+//   - Connect Genesis DE-9 Pin 5 (+5V) -> Teensy VIN (5V) and DE-9 Pin 8 -> GND.
+//   - Cut the VUSB-to-VIN pad on the bottom of the Teensy 4.x if you ever plug
+//     both the Genesis DE-9 cable and a PC micro-USB cable in at the same time.
+//
+// SEGA GENESIS PORT 2 (DE-9 FEMALE) WIRING (1-Cycle GPIO6 Write):
+//   - DE-9 Pin 1 (Up / D0)    -> Pin 19 (GPIO6_IO16)
+//   - DE-9 Pin 2 (Down / D1)  -> Pin 18 (GPIO6_IO17)
+//   - DE-9 Pin 3 (Left / D2)  -> Pin 14 (GPIO6_IO18)
+//   - DE-9 Pin 4 (Right / D3) -> Pin 15 (GPIO6_IO19)
+//   - DE-9 Pin 5 (+5V VCC)    -> VIN (5V)
+//   - DE-9 Pin 6 (TL / B)     -> Pin 4
+//   - DE-9 Pin 7 (TH / Clock) -> Pin 5  VIA 1.8k / 3.3k VOLTAGE DIVIDER!
+//   - DE-9 Pin 8 (Ground)     -> GND
+//   - DE-9 Pin 9 (TR / Ready) -> Pin 6
+// ============================================================================
 
 #include <USBHost_t36.h>
 
-// Genesis Port 2 DE-9 Pin Mapping (Contiguous GPIO6 bits 16..19 on Pins 19, 18, 14, 15)
 const uint8_t PIN_D0 = 19;  // GPIO6_IO16 -> DE-9 Pin 1 (Up)
 const uint8_t PIN_D1 = 18;  // GPIO6_IO17 -> DE-9 Pin 2 (Down)
 const uint8_t PIN_D2 = 14;  // GPIO6_IO18 -> DE-9 Pin 3 (Left)

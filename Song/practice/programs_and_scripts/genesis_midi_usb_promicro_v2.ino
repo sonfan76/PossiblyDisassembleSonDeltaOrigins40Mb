@@ -1,6 +1,32 @@
-// genesis_midi_usb_promicro_v2.ino
-// USB MIDI -> Sega Genesis Port 2 Bridge (1-Cycle Fast Port Write)
-// Target: 5V / 16MHz Arduino Pro Micro (ATmega32U4)
+// ============================================================================
+// FILE: genesis_midi_usb_promicro_v2.ino
+// USB Device MIDI -> Sega Genesis Port 2 Bridge (1-Cycle Fast Port Write)
+// Target Board: 5V / 16MHz Arduino Pro Micro (ATmega32U4)
+// Required Library: MIDIUSB (install via Arduino Library Manager)
+//
+// HOW IT WORKS:
+//   - Plugs into a PC, Mac, or Raspberry Pi via USB and appears as a class-
+//     compliant USB MIDI interface. Route your USB MIDI keyboard/guitar to it.
+//   - NOTE: ATmega32U4 cannot act as a standalone USB Host without a PC/Pi.
+//
+// SEGA GENESIS ROM SETUP:
+//   - Mode + Start -> PAGE 2 -> PORT 2 MODE : MIDI LOCKED
+//
+// POWER WARNING:
+//   - Leave DE-9 Pin 5 (+5V) DISCONNECTED! The Pro Micro gets its +5V from
+//     the PC/Pi USB cable. Only connect DE-9 Pin 8 (GND) for common ground.
+//
+// SEGA GENESIS PORT 2 (DE-9 FEMALE) WIRING:
+//   - DE-9 Pin 1 (Up / D0)    -> Pin A3 (PORTF4)
+//   - DE-9 Pin 2 (Down / D1)  -> Pin A2 (PORTF5)
+//   - DE-9 Pin 3 (Left / D2)  -> Pin A1 (PORTF6)
+//   - DE-9 Pin 4 (Right / D3) -> Pin A0 (PORTF7)
+//   - DE-9 Pin 5 (+5V VCC)    -> DO NOT CONNECT (USB provides 5V)
+//   - DE-9 Pin 6 (TL / B)     -> Pin 6  (PORTD7)
+//   - DE-9 Pin 7 (TH / Clock) -> Pin 7  (PORTE6)
+//   - DE-9 Pin 8 (Ground)     -> GND
+//   - DE-9 Pin 9 (TR / Ready) -> Pin 8  (PORTB4)
+// ============================================================================
 
 #include <MIDIUSB.h>
 
@@ -23,7 +49,6 @@ inline void pushByte(uint8_t b) {
   }
 }
 
-// Updates A3, A2, A1, A0 (PF4..PF7) in 1 CPU cycle (62.5 ns)
 inline void writeNibbleFast(uint8_t nib) {
   PORTF = (PORTF & 0x0F) | ((nib & 0x0F) << 4);
 }
@@ -64,15 +89,15 @@ void loop() {
     uint8_t hiNib = (b >> 4) & 0x0F;
     uint8_t loNib = b & 0x0F;
 
-    while (!(PINE & _BV(6))) {}   // Wait for Genesis TH=1
+    while (!(PINE & _BV(6))) {}
     writeNibbleFast(hiNib);
-    PORTB &= ~_BV(4);             // PIN_TR (PB4 / Pin 8) = LOW (byte ready)
+    PORTB &= ~_BV(4);
 
     noInterrupts();
-    while (PINE & _BV(6)) {}      // Wait for Genesis TH=0
-    writeNibbleFast(loNib);       // Present LOW nibble in 1 CPU cycle
-    while (!(PINE & _BV(6))) {}   // Wait for Genesis TH=1
-    PORTB |= _BV(4);              // PIN_TR (PB4 / Pin 8) = HIGH (idle)
+    while (PINE & _BV(6)) {}
+    writeNibbleFast(loNib);
+    while (!(PINE & _BV(6))) {}
+    PORTB |= _BV(4);
     interrupts();
   }
 }

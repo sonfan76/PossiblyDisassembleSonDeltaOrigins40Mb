@@ -1,7 +1,41 @@
-// genesis_midi_pico_v2.ino
-// USB MIDI + 5-Pin DIN MIDI -> Sega Genesis Port 2 Bridge (1-Cycle RP2040 SIO Write)
-// Target: Raspberry Pi Pico (RP2040) \u2014 Arduino-Pico core (USB Stack: Adafruit TinyUSB)
-// WARNING: Add a 1.8k/3.3k voltage divider on PIN_TH (GP7) to step 5V Genesis TH -> 3.3V!
+// ============================================================================
+// FILE: genesis_midi_pico_v2.ino
+// USB Device MIDI + 5-Pin DIN MIDI -> Sega Genesis Port 2 Bridge
+// Target Board: Raspberry Pi Pico / Pico W (RP2040, 3.3V Logic)
+//
+// ARDUINO IDE SETTINGS (Earle Philhower arduino-pico Core):
+//   - Tools -> Board     : Raspberry Pi Pico
+//   - Tools -> USB Stack : Adafruit TinyUSB
+//   - Required Libraries : Adafruit TinyUSB Library, MIDI Library (FortySevenEffects)
+//
+// SEGA GENESIS ROM SETUP:
+//   - Mode + Start -> PAGE 2 -> PORT 2 MODE : MIDI LOCKED
+//
+// CRITICAL 3.3V vs. 5V LEVEL-SHIFTING WARNING:
+//   - The RP2040 runs at 3.3V and is NOT 5V-tolerant!
+//   - Genesis DE-9 Pin 7 (TH) outputs 5V TTL. You MUST step it down via a
+//     voltage divider before connecting to GP7:
+//       Genesis DE-9 Pin 7 (TH) ---[ 1.8k ohm ]---+---> Pico GP7 (PIN_TH)
+//                                                 |
+//                                            [ 3.3k ohm ]
+//                                                 |
+//                                                GND
+//   - Outputs GP2..GP6 & GP8 drive 3.3V into the Genesis, which exceeds the
+//     Genesis 74HC/VDP 2.0V logic-high threshold cleanly.
+//   - If using optional 5-Pin DIN MIDI on GP1 (UART0 RX), power the 6N138
+//     optocoupler from Pico 3V3 (Pin 36) instead of 5V!
+//
+// SEGA GENESIS PORT 2 (DE-9 FEMALE) WIRING (1-Cycle RP2040 SIO Write):
+//   - DE-9 Pin 1 (Up / D0)    -> GP2 (Pin 4)
+//   - DE-9 Pin 2 (Down / D1)  -> GP3 (Pin 5)
+//   - DE-9 Pin 3 (Left / D2)  -> GP4 (Pin 6)
+//   - DE-9 Pin 4 (Right / D3) -> GP5 (Pin 7)
+//   - DE-9 Pin 5 (+5V VCC)    -> VBUS (Pin 40) ONLY when standalone (no PC USB)
+//   - DE-9 Pin 6 (TL / B)     -> GP6 (Pin 9)
+//   - DE-9 Pin 7 (TH / Clock) -> GP7 (Pin 10) VIA 1.8k / 3.3k VOLTAGE DIVIDER!
+//   - DE-9 Pin 8 (Ground)     -> GND (Pin 3, 8, 13, 18, 23, 28, 33, or 38)
+//   - DE-9 Pin 9 (TR / Ready) -> GP8 (Pin 11)
+// ============================================================================
 
 #include <Adafruit_TinyUSB.h>
 #include <MIDI.h>
@@ -29,7 +63,7 @@ inline void pushByte(uint8_t b) {
   }
 }
 
-// Updates GP2..GP5 in a single 7.5 ns RP2040 SIO cycle
+// Updates GP2..GP5 simultaneously in a single 7.5 ns RP2040 SIO cycle
 inline void writeNibbleFast(uint8_t nib) {
   sio_hw->gpio_clr = (0x0F << 2);
   sio_hw->gpio_set = ((uint32_t)(nib & 0x0F) << 2);
@@ -75,7 +109,7 @@ void setup() {
   MIDI_USB.setHandleProgramChange(handleProgramChange);
   MIDI_USB.setHandlePitchBend(handlePitchBend);
 
-  Serial1.setRX(1); // GP1 = UART0 RX for optional 5-pin DIN optocoupler
+  Serial1.setRX(1); // GP1 (Pin 2) = UART0 RX for optional 3.3V 5-pin DIN optocoupler
   MIDI_DIN.begin(MIDI_CHANNEL_OMNI);
   MIDI_DIN.turnThruOff();
   MIDI_DIN.setHandleNoteOff(handleNoteOff);

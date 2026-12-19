@@ -74,6 +74,8 @@ void setup() {
   digitalWrite(PIN_TL, LOW);
   digitalWrite(PIN_TR, HIGH);
   writeNibbleFast(0x0F);
+
+  TXLED0; // Turn off onboard TX LED initially
 }
 
 void loop() {
@@ -81,6 +83,7 @@ void loop() {
   while (Serial1.available() > 0) {
     uint8_t b = Serial1.read();
     if (b != 0xFE) {
+      TXLED1; // Blink onboard LED when MIDI data arrives
       pushByte(b);
     }
   }
@@ -93,15 +96,25 @@ void loop() {
     uint8_t hiNib = (b >> 4) & 0x0F;
     uint8_t loNib = b & 0x0F;
 
-    while (!(PINE & _BV(6))) {}   // Wait for Genesis TH=1
+    // Wait for Genesis TH=1 (with timeout guard if console is off/paused)
+    uint16_t guard = 50000;
+    while (!(PINE & _BV(6)) && --guard) {}
+    if (!guard) { TXLED0; return; }
+
     writeNibbleFast(hiNib);
     PORTB &= ~_BV(4);             // PIN_TR (Pin 8) = LOW (byte ready)
 
     noInterrupts();               // Lock timing during ~1.5 us low-nibble window
-    while (PINE & _BV(6)) {}      // Wait for Genesis TH=0
-    writeNibbleFast(loNib);       // Present LOW nibble in 1 CPU cycle
-    while (!(PINE & _BV(6))) {}   // Wait for Genesis TH=1
+    guard = 50000;
+    while ((PINE & _BV(6)) && --guard) {}      // Wait for Genesis TH=0
+    if (guard) {
+      writeNibbleFast(loNib);     // Present LOW nibble in 1 CPU cycle
+      guard = 50000;
+      while (!(PINE & _BV(6)) && --guard) {}   // Wait for Genesis TH=1
+    }
     PORTB |= _BV(4);              // PIN_TR (Pin 8) = HIGH (idle)
     interrupts();
+
+    if (head == tail) TXLED0;     // Turn off LED once FIFO is empty
   }
 }

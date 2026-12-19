@@ -8,6 +8,7 @@
 //     DIN streams into complete atomic 2/3-byte packets so USB MIDI and DIN
 //     MIDI never corrupt each other's running status when played together.
 //   - Expanded 128-byte FIFO for heavy polyphonic chords + pitch bends.
+//   - Non-blocking timeout guard + onboard LED activity blink.
 //
 // ARDUINO IDE SETTINGS (Earle Philhower arduino-pico Core):
 //   - Tools -> Board     : Raspberry Pi Pico
@@ -69,6 +70,7 @@ inline uint8_t fifoFree() {
 
 inline void pushMsg2(uint8_t s, uint8_t d1) {
   if (fifoFree() >= 2) {
+    digitalWrite(LED_BUILTIN, HIGH);
     fifo[head] = s;  head = (head + 1) & 127;
     fifo[head] = d1; head = (head + 1) & 127;
   }
@@ -76,6 +78,7 @@ inline void pushMsg2(uint8_t s, uint8_t d1) {
 
 inline void pushMsg3(uint8_t s, uint8_t d1, uint8_t d2) {
   if (fifoFree() >= 3) {
+    digitalWrite(LED_BUILTIN, HIGH);
     fifo[head] = s;  head = (head + 1) & 127;
     fifo[head] = d1; head = (head + 1) & 127;
     fifo[head] = d2; head = (head + 1) & 127;
@@ -138,6 +141,7 @@ void setup() {
   Serial1.setRX(1);        // GP1 (Pin 2) = UART0 RX for 5-Pin DIN MIDI IN
   Serial1.begin(31250);
 
+  pinMode(LED_BUILTIN, OUTPUT);
   pinMode(PIN_D0, OUTPUT);
   pinMode(PIN_D1, OUTPUT);
   pinMode(PIN_D2, OUTPUT);
@@ -146,6 +150,7 @@ void setup() {
   pinMode(PIN_TR, OUTPUT);
   pinMode(PIN_TH, INPUT);
 
+  digitalWrite(LED_BUILTIN, LOW);
   digitalWrite(PIN_TL, LOW);
   digitalWrite(PIN_TR, HIGH);
   writeNibbleFast(0x0F);
@@ -167,15 +172,28 @@ void loop() {
     uint8_t hiNib = (b >> 4) & 0x0F;
     uint8_t loNib = b & 0x0F;
 
-    while (!(sio_hw->gpio_in & (1u << PIN_TH))) {}
+    // Wait for Genesis TH=1 (with timeout guard so USBHost.task() never stalls)
+    uint32_t guard = 250000;
+    while (!(sio_hw->gpio_in & (1u << PIN_TH)) && --guard) {}
+    if (!guard) {
+      if (head == tail) digitalWrite(LED_BUILTIN, LOW);
+      return;
+    }
+
     writeNibbleFast(hiNib);
     sio_hw->gpio_clr = (1u << PIN_TR);
 
     noInterrupts();
-    while (sio_hw->gpio_in & (1u << PIN_TH)) {}
-    writeNibbleFast(loNib);
-    while (!(sio_hw->gpio_in & (1u << PIN_TH))) {}
+    guard = 250000;
+    while ((sio_hw->gpio_in & (1u << PIN_TH)) && --guard) {}
+    if (guard) {
+      writeNibbleFast(loNib);
+      guard = 250000;
+      while (!(sio_hw->gpio_in & (1u << PIN_TH)) && --guard) {}
+    }
     sio_hw->gpio_set = (1u << PIN_TR);
     interrupts();
+
+    if (head == tail) digitalWrite(LED_BUILTIN, LOW);
   }
 }

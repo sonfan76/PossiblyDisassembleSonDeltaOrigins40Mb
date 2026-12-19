@@ -59,6 +59,7 @@ inline void writeNibbleFast(uint8_t nib) {
 void setup() {
   Serial.begin(31250); // Hardware MIDI UART on RX (Pin 0)
 
+  pinMode(LED_BUILTIN, OUTPUT);
   pinMode(PIN_D0, OUTPUT);
   pinMode(PIN_D1, OUTPUT);
   pinMode(PIN_D2, OUTPUT);
@@ -67,6 +68,7 @@ void setup() {
   pinMode(PIN_TR, OUTPUT);
   pinMode(PIN_TH, INPUT);
 
+  digitalWrite(LED_BUILTIN, LOW);
   digitalWrite(PIN_TL, LOW);
   digitalWrite(PIN_TR, HIGH);
   writeNibbleFast(0x0F);
@@ -76,6 +78,7 @@ void loop() {
   while (Serial.available() > 0) {
     uint8_t b = Serial.read();
     if (b != 0xFE) {
+      digitalWrite(LED_BUILTIN, HIGH);
       pushByte(b);
     }
   }
@@ -87,15 +90,24 @@ void loop() {
     uint8_t hiNib = (b >> 4) & 0x0F;
     uint8_t loNib = b & 0x0F;
 
-    while (!(PIND & _BV(7))) {}   // Wait for Genesis TH=1
+    uint16_t guard = 50000;
+    while (!(PIND & _BV(7)) && --guard) {}
+    if (!guard) { digitalWrite(LED_BUILTIN, LOW); return; }
+
     writeNibbleFast(hiNib);
     PORTB &= ~_BV(0);             // PIN_TR (Pin 8) = LOW (byte ready)
 
     noInterrupts();
-    while (PIND & _BV(7)) {}      // Wait for Genesis TH=0
-    writeNibbleFast(loNib);       // Present LOW nibble in 1 CPU cycle
-    while (!(PIND & _BV(7))) {}   // Wait for Genesis TH=1
+    guard = 50000;
+    while ((PIND & _BV(7)) && --guard) {}
+    if (guard) {
+      writeNibbleFast(loNib);     // Present LOW nibble in 1 CPU cycle
+      guard = 50000;
+      while (!(PIND & _BV(7)) && --guard) {}
+    }
     PORTB |= _BV(0);              // PIN_TR (Pin 8) = HIGH (idle)
     interrupts();
+
+    if (head == tail) digitalWrite(LED_BUILTIN, LOW);
   }
 }

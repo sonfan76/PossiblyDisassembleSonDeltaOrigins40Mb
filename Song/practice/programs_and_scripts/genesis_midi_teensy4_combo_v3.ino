@@ -8,6 +8,7 @@
 //     DIN streams into complete atomic 2/3-byte packets so USB MIDI and DIN
 //     MIDI never corrupt each other's running status when played together.
 //   - Expanded 128-byte FIFO for heavy polyphonic chords + pitch bends.
+//   - Non-blocking timeout guard + onboard LED activity blink.
 //
 // SEGA GENESIS ROM SETUP:
 //   - Mode + Start -> PAGE 2 -> PORT 2 MODE : MIDI LOCKED
@@ -63,6 +64,7 @@ inline uint8_t fifoFree() {
 
 inline void pushMsg2(uint8_t s, uint8_t d1) {
   if (fifoFree() >= 2) {
+    digitalWriteFast(LED_BUILTIN, HIGH);
     fifo[head] = s;  head = (head + 1) & 127;
     fifo[head] = d1; head = (head + 1) & 127;
   }
@@ -70,6 +72,7 @@ inline void pushMsg2(uint8_t s, uint8_t d1) {
 
 inline void pushMsg3(uint8_t s, uint8_t d1, uint8_t d2) {
   if (fifoFree() >= 3) {
+    digitalWriteFast(LED_BUILTIN, HIGH);
     fifo[head] = s;  head = (head + 1) & 127;
     fifo[head] = d1; head = (head + 1) & 127;
     fifo[head] = d2; head = (head + 1) & 127;
@@ -125,6 +128,7 @@ void onPitchChange(byte ch, int pitch) {
 void setup() {
   Serial1.begin(31250); // 5-Pin DIN MIDI IN on Teensy Pin 0 (RX1)
 
+  pinMode(LED_BUILTIN, OUTPUT);
   pinMode(PIN_D0, OUTPUT);
   pinMode(PIN_D1, OUTPUT);
   pinMode(PIN_D2, OUTPUT);
@@ -133,6 +137,7 @@ void setup() {
   pinMode(PIN_TR, OUTPUT);
   pinMode(PIN_TH, INPUT);
 
+  digitalWriteFast(LED_BUILTIN, LOW);
   digitalWriteFast(PIN_TL, LOW);
   digitalWriteFast(PIN_TR, HIGH);
   writeNibbleFast(0x0F);
@@ -160,15 +165,28 @@ void loop() {
     uint8_t hiNib = (b >> 4) & 0x0F;
     uint8_t loNib = b & 0x0F;
 
-    while (!digitalReadFast(PIN_TH)) {}
+    // 600 MHz ARM Cortex-M7 timeout guard so USBHost never stalls if Genesis is off
+    uint32_t guard = 1000000;
+    while (!digitalReadFast(PIN_TH) && --guard) {}
+    if (!guard) {
+      if (head == tail) digitalWriteFast(LED_BUILTIN, LOW);
+      return;
+    }
+
     writeNibbleFast(hiNib);
     digitalWriteFast(PIN_TR, LOW);
 
     noInterrupts();
-    while (digitalReadFast(PIN_TH)) {}
-    writeNibbleFast(loNib);
-    while (!digitalReadFast(PIN_TH)) {}
+    guard = 1000000;
+    while (digitalReadFast(PIN_TH) && --guard) {}
+    if (guard) {
+      writeNibbleFast(loNib);
+      guard = 1000000;
+      while (!digitalReadFast(PIN_TH) && --guard) {}
+    }
     digitalWriteFast(PIN_TR, HIGH);
     interrupts();
+
+    if (head == tail) digitalWriteFast(LED_BUILTIN, LOW);
   }
 }

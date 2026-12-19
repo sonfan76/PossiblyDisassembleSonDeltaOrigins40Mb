@@ -65,6 +65,8 @@ void setup() {
   digitalWrite(PIN_TL, LOW);
   digitalWrite(PIN_TR, HIGH);
   writeNibbleFast(0x0F);
+
+  TXLED0;
 }
 
 void loop() {
@@ -72,10 +74,12 @@ void loop() {
   while (rx.header != 0) {
     uint8_t cin = rx.header & 0x0F;
     if (cin == 0x08 || cin == 0x09 || cin == 0x0B || cin == 0x0E) {
+      TXLED1;
       pushByte(rx.byte1);
       pushByte(rx.byte2);
       pushByte(rx.byte3);
     } else if (cin == 0x0C || cin == 0x0D) {
+      TXLED1;
       pushByte(rx.byte1);
       pushByte(rx.byte2);
     }
@@ -89,15 +93,24 @@ void loop() {
     uint8_t hiNib = (b >> 4) & 0x0F;
     uint8_t loNib = b & 0x0F;
 
-    while (!(PINE & _BV(6))) {}
+    uint16_t guard = 50000;
+    while (!(PINE & _BV(6)) && --guard) {}
+    if (!guard) { TXLED0; return; }
+
     writeNibbleFast(hiNib);
     PORTB &= ~_BV(4);
 
     noInterrupts();
-    while (PINE & _BV(6)) {}
-    writeNibbleFast(loNib);
-    while (!(PINE & _BV(6))) {}
+    guard = 50000;
+    while ((PINE & _BV(6)) && --guard) {}
+    if (guard) {
+      writeNibbleFast(loNib);
+      guard = 50000;
+      while (!(PINE & _BV(6)) && --guard) {}
+    }
     PORTB |= _BV(4);
     interrupts();
+
+    if (head == tail) TXLED0;
   }
 }

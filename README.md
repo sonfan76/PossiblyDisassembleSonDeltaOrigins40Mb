@@ -172,6 +172,3 @@ analyze_mapper_writes()
 <img width="800" height="600" alt="screenshot3" src="https://github.com/user-attachments/assets/a812132c-ab3b-4092-b599-1b53e5984cba" />
 <img width="800" height="600" alt="screenshot5" src="https://github.com/user-attachments/assets/88b8c1bd-2822-4bc1-9644-3f90b9e2b39e" />
 <img width="800" height="600" alt="screenshot7" src="https://github.com/user-attachments/assets/1468b8be-aeca-4a3f-938c-7936ae77b279" />
-
-eenshot2" src="https://github.com/user-attachments/assets/45138687-ec71-4889-851f-3d28e1fd67a4" />
-<img width="800" height="600" alt="screenshot" src="https://github.com/user-attachments/assets/03fa6f22-66ef-443b-8f02-755433059059" />

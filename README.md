@@ -150,7 +150,7 @@ symbol_table = program.getSymbolTable()
 for addr_val, reg_name in MAPPER_REGISTERS.items():
 addr = toAddr(addr_val)
 if symbol_table.getPrimarySymbol(addr) is None:
-symbol_table.createLabel(addr, reg_name, SourceType.USER_DEFINED)
+symbol_table.createLabel(addr, reg_name, SourceType.USER_DEFINED)https://github.com/sonfan76/PossiblyDisassembleSonDeltaOrigins40Mb/releases/tag/sontools_3_1__songs__rom__practice__manuals
 instruction = listing.getInstructions(toAddr(0x000000), True)
 while instruction.hasNext() and not currentMonitor.isCancelled():
 ins = instruction.next()
@@ -164,3 +164,35 @@ comment_str = "BANK SWITCH TRIGGERED FOR SLOT: {} (Value: {})".form
 at(reg_name, bank_val)
 ins.setComment(ins.PLATE_COMMENT, comment_str)
 analyze_mapper_writes()
+
+
+
+<img width="800" height="600" alt="screenshot" src="https://github.com/user-attachments/assets/a55512ea-928e-452c-b872-ea8805ae8c37" />
+<img width="800" height="600" alt="screenshot2" src="https://github.com/user-attachments/assets/7546879c-1d84-4911-941f-a94ab7ef8f72" />
+<img width="800" height="600" alt="screenshot3" src="https://github.com/user-attachments/assets/a812132c-ab3b-4092-b599-1b53e5984cba" />
+<img width="800" height="600" alt="screenshot5" src="https://github.com/user-attachments/assets/88b8c1bd-2822-4bc1-9644-3f90b9e2b39e" />
+<img width="800" height="600" alt="screenshot7" src="https://github.com/user-attachments/assets/1468b8be-aeca-4a3f-938c-7936ae77b279" />
+
+
+
+
+
+
+
+
+<img width="800" height="600" alt="screenshot5" src="https://github.com/user-attachments/assets/47f498f3-e9f6-4346-ad6a-469525829441" />
+<img width="800" height="600" alt="screenshot3" src="https://github.com/user-attachments/assets/62984b0f-2c2b-4f2f-8dda-4e9975259c50" />
+<img width="800" height="600" alt="screenshot2" src="https://github.com/user-attachments/assets/b9b5e3ec-e255-45ff-812b-c8e12c81149d" />
+<img width="800" height="600" alt="screenshot" src="https://github.com/user-attachments/assets/03ae7022-1fc4-4fc8-988d-05551db58c48" />
+<img width="800" height="600" alt="screenshot7" src="https://github.com/user-attachments/assets/393b6f7d-217d-488e-906b-5603a4b8742f" />
+<img width="800" height="600" alt="screenshot5" src="https://github.com/user-attachments/assets/906acf67-4f0a-4e21-abce-ff9df6bef4a1" />
+<img width="800" height="600" alt="screenshot3" src="https://github.com/user-attachments/assets/9727f4f7-d066-4be8-9861-c9aa07495a69" />
+<img width="800" height="600" alt="screenshot2" src="https://github.com/user-attachments/assets/64640a26-8f6e-4cea-bd71-8f9618297e42" />
+<img width="800" height="600" alt="screenshot" src="https://github.com/user-attachments/assets/06c103ac-acd1-41f2-86bf-16268279baa5" />
+
+
+<img width="800" height="600" alt="screenshot7" src="https://github.com/user-attachments/assets/64762ac1-f233-4253-aa86-336687acd9cd" />
+<img width="800" height="600" alt="screenshot5" src="https://github.com/user-attachments/assets/3496cd06-7a77-4764-93f0-f8376092349a" />
+<img width="800" height="600" alt="screenshot3" src="https://github.com/user-attachments/assets/6f04cd52-90b2-432f-a5c1-4555b44953a4" />
+<img width="800" height="600" alt="screenshot2" src="https://github.com/user-attachments/assets/45138687-ec71-4889-851f-3d28e1fd67a4" />
+<img width="800" height="600" alt="screenshot" src="https://github.com/user-attachments/assets/03fa6f22-66ef-443b-8f02-755433059059" />

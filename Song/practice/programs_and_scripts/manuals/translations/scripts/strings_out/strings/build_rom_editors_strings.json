@@ -1,0 +1,938 @@
+[
+  {
+    "id": "build_rom_editors_ja.py#0",
+    "lineno": 127,
+    "col_offset": 24,
+    "end_lineno": 127,
+    "end_col_offset": 152,
+    "ja": "YM2612 アルゴリズム接続リファレンス ([括弧] = 音声出力キャリア / 括弧なし = モジュレーター)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#1",
+    "lineno": 129,
+    "col_offset": 38,
+    "end_lineno": 129,
+    "end_col_offset": 70,
+    "ja": "直列FM (ブラス/リード)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#2",
+    "lineno": 130,
+    "col_offset": 39,
+    "end_lineno": 130,
+    "end_col_offset": 73,
+    "ja": "2重変調 (シンセ/ベース)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#3",
+    "lineno": 131,
+    "col_offset": 41,
+    "end_lineno": 131,
+    "end_col_offset": 71,
+    "ja": "並列+直列 (プラック)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#4",
+    "lineno": 132,
+    "col_offset": 41,
+    "end_lineno": 132,
+    "end_col_offset": 74,
+    "ja": "分岐変調 (ベル/エレピ)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#5",
+    "lineno": 133,
+    "col_offset": 43,
+    "end_lineno": 133,
+    "end_col_offset": 79,
+    "ja": "2キャリア (デュアル音色)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#6",
+    "lineno": 134,
+    "col_offset": 42,
+    "end_lineno": 134,
+    "end_col_offset": 78,
+    "ja": "3キャリア (ストリングス)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#7",
+    "lineno": 135,
+    "col_offset": 42,
+    "end_lineno": 135,
+    "end_col_offset": 77,
+    "ja": "1変調+2サイン (オルガン)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#8",
+    "lineno": 136,
+    "col_offset": 41,
+    "end_lineno": 136,
+    "end_col_offset": 77,
+    "ja": "4オペ加算合成 (オルガン)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#9",
+    "lineno": 138,
+    "col_offset": 24,
+    "end_lineno": 138,
+    "end_col_offset": 119,
+    "ja": "4面 128-MIDI ピンホイール鍵盤構造 &amp; リアルタイム判定パイプライン",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#10",
+    "lineno": 139,
+    "col_offset": 18,
+    "end_lineno": 139,
+    "end_col_offset": 55,
+    "ja": "上辺鍵盤: MIDI 43..103 (G2..G7)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#11",
+    "lineno": 140,
+    "col_offset": 18,
+    "end_lineno": 140,
+    "end_col_offset": 61,
+    "ja": "下辺鍵盤: MIDI 127..91 (反転配置)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#12",
+    "lineno": 141,
+    "col_offset": 21,
+    "end_lineno": 141,
+    "end_col_offset": 84,
+    "ja": "直近8打鍵リングバッファ + 8.0秒自動リセット",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#13",
+    "lineno": 142,
+    "col_offset": 22,
+    "end_lineno": 142,
+    "end_col_offset": 85,
+    "ja": "直近8音の打鍵ノートと最低ベース音を追跡；",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#14",
+    "lineno": 143,
+    "col_offset": 22,
+    "end_lineno": 143,
+    "end_col_offset": 76,
+    "ja": "8.0秒無音または C:CLR 押下で自動クリア",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#15",
+    "lineno": 144,
+    "col_offset": 21,
+    "end_lineno": 144,
+    "end_col_offset": 76,
+    "ja": "O(1) 4,096項目 DetScaleLUT 高速スコアリング",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#16",
+    "lineno": 145,
+    "col_offset": 22,
+    "end_lineno": 145,
+    "end_col_offset": 94,
+    "ja": "全60スケール &#215; 12ルートから上位4候補を即時算出",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#17",
+    "lineno": 146,
+    "col_offset": 22,
+    "end_lineno": 146,
+    "end_col_offset": 95,
+    "ja": "(一致+32, 未使用&#8722;12, 外れ&#8722;48 + ベース/5度加点)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#18",
+    "lineno": 147,
+    "col_offset": 21,
+    "end_lineno": 147,
+    "end_col_offset": 92,
+    "ja": "内蔵20種コードクオリティ判定エンジン (DetChordTable)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#19",
+    "lineno": 148,
+    "col_offset": 20,
+    "end_lineno": 148,
+    "end_col_offset": 92,
+    "ja": "内蔵ワークステーション・エディタ &amp; 解析ビュー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#20",
+    "lineno": 149,
+    "col_offset": 18,
+    "end_lineno": 149,
+    "end_col_offset": 168,
+    "ja": "縦型24フレットギター＆ピアノアトラス &bull; 4オペYM2612 FMシンセエディタ・オペレーター行列 &amp; USR RAMバンク",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#21",
+    "lineno": 150,
+    "col_offset": 20,
+    "end_lineno": 150,
+    "end_col_offset": 66,
+    "ja": "ワークステーション・エディタ A",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#22",
+    "lineno": 151,
+    "col_offset": 18,
+    "end_lineno": 151,
+    "end_col_offset": 79,
+    "ja": "1. 縦型24フレット・ギター＆ピアノアトラス",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#23",
+    "lineno": 152,
+    "col_offset": 18,
+    "end_lineno": 152,
+    "end_col_offset": 64,
+    "ja": "起動: INSTタブ &rarr; GUITAR ATLAS [L/R]",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#24",
+    "lineno": 153,
+    "col_offset": 20,
+    "end_lineno": 153,
+    "end_col_offset": 548,
+    "ja": "現在のスケールまたはプレイブック段階を、上部の<strong>2オクターブ重複ピアノロール</strong>（1〜2行目）と<strong>縦型24フレット指板</strong>（3〜27行目）へ投影表示します。3段階のオクターブ濃淡フレット番号（<code>0..24</code>）、白蝶貝ポジションマーク（<code>3, 5, 7, 9, 12, 15, 17, 19, 21, 24</code>フレット）、開放弦ナット円、異名同音スペル表記（例：<code>E F Fb G Ab B C</code>）を備えています。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#25",
+    "lineno": 154,
+    "col_offset": 19,
+    "end_lineno": 154,
+    "end_col_offset": 27,
+    "ja": "操作",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#26",
+    "lineno": 154,
+    "col_offset": 29,
+    "end_lineno": 154,
+    "end_col_offset": 55,
+    "ja": "実機ボタン / キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#27",
+    "lineno": 154,
+    "col_offset": 57,
+    "end_lineno": 154,
+    "end_col_offset": 92,
+    "ja": "ギターアトラス内の動作",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#28",
+    "lineno": 156,
+    "col_offset": 13,
+    "end_lineno": 156,
+    "end_col_offset": 54,
+    "ja": "<strong>C</strong> <em>(短押し)</em>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#29",
+    "lineno": 156,
+    "col_offset": 84,
+    "end_lineno": 156,
+    "end_col_offset": 393,
+    "ja": "楽器ネック配列とチューニングを循環切替：<strong><code>6-STR</code></strong> (E2-A2-D3-G3-B3-E4) &rarr; <strong><code>8-STR</code></strong> (F#1-B1-E2-A2-D3-G3-B3-E4) &rarr; <strong><code>5-BASS</code></strong> (B0-E1-A1-D2-G2) &rarr; <strong><code>4-BASS</code></strong> (E1-A1-D2-G2)。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#30",
+    "lineno": 157,
+    "col_offset": 13,
+    "end_lineno": 157,
+    "end_col_offset": 74,
+    "ja": "<strong>方向キー &larr;/&rarr; / &uarr;/&darr;</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#31",
+    "lineno": 157,
+    "col_offset": 76,
+    "end_lineno": 157,
+    "end_col_offset": 118,
+    "ja": "Pad 1 方向キー (<code>矢印</code>)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#32",
+    "lineno": 157,
+    "col_offset": 120,
+    "end_lineno": 157,
+    "end_col_offset": 358,
+    "ja": "全60スケールを順番に切替（<code>&larr;/&rarr;</code>）、または&plusmn;7スケール跳躍／80項目の転調プレイブックへ移行（<code>&uarr;/&darr;</code>）しながら指板をリアルタイム再描画。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#33",
+    "lineno": 158,
+    "col_offset": 13,
+    "end_lineno": 158,
+    "end_col_offset": 60,
+    "ja": "<strong>発音 &amp; ベンド操作</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#34",
+    "lineno": 158,
+    "col_offset": 85,
+    "end_lineno": 158,
+    "end_col_offset": 289,
+    "ja": "ピッチベンド（<code>B</code>）やダイブボム（<code>C</code>）付きでスケール度数をライブ演奏し、該当する全フレットとピアノ鍵盤をリアルタイム点灯。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#35",
+    "lineno": 159,
+    "col_offset": 13,
+    "end_lineno": 159,
+    "end_col_offset": 63,
+    "ja": "<strong>Start</strong> / <strong>終了</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#36",
+    "lineno": 159,
+    "col_offset": 110,
+    "end_lineno": 159,
+    "end_col_offset": 377,
+    "ja": "<strong><code>Start</code></strong> で指板上を走るスケールラン自動演奏を実行。トーラス画面へ戻るには <code>Mode+Start</code> &rarr; <strong><code>INST</code></strong> &rarr; <strong><code>TORUS VIEW [L/R]</code></strong> を選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#37",
+    "lineno": 161,
+    "col_offset": 19,
+    "end_lineno": 161,
+    "end_col_offset": 63,
+    "ja": "アトラス表示オプション (Page 3)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#38",
+    "lineno": 161,
+    "col_offset": 65,
+    "end_lineno": 161,
+    "end_col_offset": 116,
+    "ja": "選択可能なモード &amp; 実践的な用途",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#39",
+    "lineno": 163,
+    "col_offset": 82,
+    "end_lineno": 163,
+    "end_col_offset": 419,
+    "ja": "<code>FLAT</code>（標準指板）と <code>SCALLOPED</code>（スキャロップ指板陰影）を切替。<code>AUTO (WOOD)</code>（フラット時はローズウッド／スキャロップ時はエボニー）、<code>ROSEWOOD</code>、<code>EBONY</code>、または <code>SCALE TINT</code>（3オクターブ色分け表示）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#40",
+    "lineno": 164,
+    "col_offset": 86,
+    "end_lineno": 164,
+    "end_col_offset": 384,
+    "ja": "ピアノ鍵盤は <code>CLASSIC</code>（白鍵/黒鍵）、<code>CLEAR KEYS</code>（均一ライト）、<code>ALL BLACK</code> から選択。フレット番号は <code>OCTAVE SHADE</code>（3段階明度）、<code>ALL WHITE</code>、<code>ALL GREY</code>、<code>HIDDEN</code> に対応。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#41",
+    "lineno": 165,
+    "col_offset": 87,
+    "end_lineno": 165,
+    "end_col_offset": 406,
+    "ja": "<code>ALL OCTAVES</code> は演奏音の全オクターブを24フレット全体で点灯させ、<code>EXACT PITCH</code> は正確な実音MIDIピッチのみ点灯。<code>SHOW SCALE</code> と <strong><code>BLIND</code></strong>（構成音ドット非表示で耳コピ・指板暗記訓練）を切替可能。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#42",
+    "lineno": 167,
+    "col_offset": 18,
+    "end_lineno": 167,
+    "end_col_offset": 96,
+    "ja": "2. 4オペレーター YM2612 FMシンセエディタ &amp; USR RAMバンク",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#43",
+    "lineno": 168,
+    "col_offset": 18,
+    "end_lineno": 168,
+    "end_col_offset": 63,
+    "ja": "起動: INSTタブ &rarr; FM SYNTH ED [L/R]",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#44",
+    "lineno": 169,
+    "col_offset": 20,
+    "end_lineno": 169,
+    "end_col_offset": 352,
+    "ja": "視覚的な <code>ALGO ROUTING</code> 接続図、全体の <code>ALG / FB / AMS / FMS</code> ロータリーノブ、<code>OP1..OP4</code> パラメーター行列、隣接パッチプレビュー帯（<code>-2 / -1</code> および <code>+1 / +2</code>）を備えたリアルタイム4オペFM音色プログラマーです。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#45",
+    "lineno": 170,
+    "col_offset": 19,
+    "end_lineno": 170,
+    "end_col_offset": 39,
+    "ja": "作業ステップ",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#46",
+    "lineno": 170,
+    "col_offset": 41,
+    "end_lineno": 170,
+    "end_col_offset": 67,
+    "ja": "実機ボタン / キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#47",
+    "lineno": 170,
+    "col_offset": 69,
+    "end_lineno": 170,
+    "end_col_offset": 92,
+    "ja": "操作手順の詳細",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#48",
+    "lineno": 172,
+    "col_offset": 13,
+    "end_lineno": 172,
+    "end_col_offset": 61,
+    "ja": "<strong>ブラウズモード (Row 0)</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#49",
+    "lineno": 172,
+    "col_offset": 129,
+    "end_lineno": 172,
+    "end_col_offset": 382,
+    "ja": "<code>[GTR]</code>/<code>[PNO]</code> と同期しながら音色番号をスクロール（&plusmn;1、+<code>A</code> = &plusmn;10、+<code>Mode</code> = &plusmn;100、+<code>A+Mode</code> = &plusmn;1,000）し、リアルタイムに試奏可能。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#50",
+    "lineno": 173,
+    "col_offset": 13,
+    "end_lineno": 173,
+    "end_col_offset": 62,
+    "ja": "<strong>ロックイン編集モード</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#51",
+    "lineno": 173,
+    "col_offset": 64,
+    "end_lineno": 173,
+    "end_col_offset": 135,
+    "ja": "<strong>A</strong> (<code>A</code>) または <strong>&rarr;</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#52",
+    "lineno": 173,
+    "col_offset": 137,
+    "end_lineno": 173,
+    "end_col_offset": 584,
+    "ja": "Row 1〜13へロックイン。<code>&uarr;/&darr;</code> で行選択、<code>&larr;/&rarr;</code> で列選択（<code>ALG..FMS</code> または <code>OP1..OP4</code>）。<strong><code>A + &larr;/&rarr;</code></strong> を押しながら値変更（<code>TL</code> では <code>Mode</code> 併用で&plusmn;10）。<strong><code>B</code></strong>（<code>S</code>）または上下端を2回超えてスクロールするとロック解除。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#53",
+    "lineno": 174,
+    "col_offset": 13,
+    "end_lineno": 174,
+    "end_col_offset": 75,
+    "ja": "<strong>ゴーストUSRスロット &amp; コピー</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#54",
+    "lineno": 174,
+    "col_offset": 110,
+    "end_lineno": 174,
+    "end_col_offset": 480,
+    "ja": "ROMプリセットを編集すると、書き込み可能な <strong><code>USR 000..127</code></strong> ワークRAMスロットへ自動複製（非破壊Copy-on-Edit）。Row 12 <strong><code>COPY FROM [GTR]/[PNO]</code></strong>（<code>A + &larr;/&rarr;</code>）で任意音色を取込、Row 13 <strong><code>USR BANK</code></strong> でROM/USR表示を切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#55",
+    "lineno": 175,
+    "col_offset": 13,
+    "end_lineno": 175,
+    "end_col_offset": 63,
+    "ja": "<strong>試奏 &amp; エディタ終了</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#56",
+    "lineno": 175,
+    "col_offset": 65,
+    "end_lineno": 175,
+    "end_col_offset": 108,
+    "ja": "音符ボタン / <code>Mode+Start</code>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#57",
+    "lineno": 175,
+    "col_offset": 110,
+    "end_lineno": 175,
+    "end_col_offset": 413,
+    "ja": "編集いつでも <code>X/Y/Z</code> + Pad 2 で試奏でき、<strong><code>Start</code></strong>（<code>Enter</code>）でスケールラン再生も可能。<strong><code>Mode + Start</code></strong>（<code>F + Enter</code>）で作成した <code>USR</code> 音色を保持したまま終了。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#58",
+    "lineno": 177,
+    "col_offset": 19,
+    "end_lineno": 177,
+    "end_col_offset": 39,
+    "ja": "パラメーター",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#59",
+    "lineno": 177,
+    "col_offset": 41,
+    "end_lineno": 177,
+    "end_col_offset": 55,
+    "ja": "設定範囲",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#60",
+    "lineno": 177,
+    "col_offset": 57,
+    "end_lineno": 177,
+    "end_col_offset": 106,
+    "ja": "YM2612 合成機能 &amp; 音作りのヒント",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#61",
+    "lineno": 179,
+    "col_offset": 109,
+    "end_lineno": 179,
+    "end_col_offset": 387,
+    "ja": "<strong>アルゴリズム:</strong> キャリア／モジュレーター接続構成（下図参照）。<strong>フィードバック:</strong> Op1の自己変調量（<code>0</code> = 純粋なサイン波、<code>5..7</code> = 重厚なノコギリ波・ブラス感）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#62",
+    "lineno": 180,
+    "col_offset": 110,
+    "end_lineno": 180,
+    "end_col_offset": 322,
+    "ja": "<strong>LFO感度:</strong> <code>LFO VIBRATO</code> や <code>Mode</code> ワウ有効時のYM2612ハードウェアLFOによる振幅変調（トレモロ）と周波数変調（ビブラート）の深さ。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#63",
+    "lineno": 181,
+    "col_offset": 112,
+    "end_lineno": 181,
+    "end_col_offset": 379,
+    "ja": "<strong>マルチプライヤー:</strong> 倍音周波数比（<code>0</code> = 0.5倍サブオクターブ、<code>1..15</code> = 1倍..15倍）。<strong>デチューン:</strong> コーラス感や厚みを出す微細ピッチずれ（<code>-3..+3</code>）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#64",
+    "lineno": 182,
+    "col_offset": 110,
+    "end_lineno": 182,
+    "end_col_offset": 396,
+    "ja": "<strong>トータルレベル:</strong> 減衰量（<code>0</code> = 最大出力、<code>127</code> = 無音；キャリアでは音量、モジュレーターでは倍音の鋭さ・明るさ）。<strong>レートスケール:</strong> 高音域でのエンベロープ高速化。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#65",
+    "lineno": 183,
+    "col_offset": 100,
+    "end_lineno": 183,
+    "end_col_offset": 383,
+    "ja": "<strong>エンベロープ速度:</strong> <code>AR</code> = アタック立ち上がり速度（<code>31</code> = 即時発音）；<code>D1R</code> = サステインレベルまでの減衰速度；<code>D2R</code> = 二次減衰速度（<code>0</code> = オルガン持続）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#66",
+    "lineno": 184,
+    "col_offset": 97,
+    "end_lineno": 184,
+    "end_col_offset": 413,
+    "ja": "<strong><code>SL</code>:</strong> サステインレベル閾値（<code>0</code> = 最大維持、<code>15</code> = 無音）；<strong><code>RR</code>:</strong> キーオフ後のリリース余韻速度；<strong><code>AM</code>:</strong> 該当オペレーターへのハードウェアLFOトレモロ適用。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#67",
+    "lineno": 186,
+    "col_offset": 20,
+    "end_lineno": 186,
+    "end_col_offset": 99,
+    "ja": "WAVシンセエディタ・スケール検出器 &amp; Linux MIDIスタジオ",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#68",
+    "lineno": 187,
+    "col_offset": 18,
+    "end_lineno": 187,
+    "end_col_offset": 161,
+    "ja": "1,024サンプル Z80オシロスコープ &bull; 128-MIDIスケール検出器 &bull; start_dual_genesis_studio.py, vkeybd &amp; aconnectgui",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#69",
+    "lineno": 188,
+    "col_offset": 20,
+    "end_lineno": 188,
+    "end_col_offset": 66,
+    "ja": "ワークステーション・エディタ B",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#70",
+    "lineno": 189,
+    "col_offset": 18,
+    "end_lineno": 189,
+    "end_col_offset": 89,
+    "ja": "3. 1,024サンプル WAVシンセ・オシロスコープエディタ",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#71",
+    "lineno": 190,
+    "col_offset": 18,
+    "end_lineno": 190,
+    "end_col_offset": 64,
+    "ja": "起動: INSTタブ &rarr; WAV SYNTH ED [L/R]",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#72",
+    "lineno": 191,
+    "col_offset": 20,
+    "end_lineno": 191,
+    "end_col_offset": 702,
+    "ja": "<strong>304&times;120 オシロスコープ画面</strong>（<code>X: 0..303</code> &rarr; <code>1,024サンプル</code>、<code>Y: 2..253</code>、<code>128 = 0.0中心線</code>）と左右の波形サムネイル（<code>-5..-1</code> / <code>+1..+5</code>）を使ってZ80 DACウェーブテーブルを直接描画・加工します。初回編集時に <strong><code>USR WAV 00..30</code></strong>（<code>$FF2000</code>）へ自動複製され、Z80 SRAM（<code>$A00B00</code>）へ即時転送されます。<strong><code>A</code></strong>/<strong><code>&rarr;</code></strong> でロックインし、<strong><code>&uarr;/&darr;</code></strong> でRow 1〜4を切替：",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#73",
+    "lineno": 192,
+    "col_offset": 18,
+    "end_lineno": 192,
+    "end_col_offset": 35,
+    "ja": "行 / モード",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#74",
+    "lineno": 192,
+    "col_offset": 37,
+    "end_lineno": 192,
+    "end_col_offset": 63,
+    "ja": "実機ボタン / キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#75",
+    "lineno": 192,
+    "col_offset": 65,
+    "end_lineno": 192,
+    "end_col_offset": 125,
+    "ja": "搭載ツール・シェイパー &amp; DSP演算の詳細",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#76",
+    "lineno": 194,
+    "col_offset": 13,
+    "end_lineno": 194,
+    "end_col_offset": 67,
+    "ja": "<strong>Row 1: 描画 &amp; 直線ツール</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#77",
+    "lineno": 194,
+    "col_offset": 136,
+    "end_lineno": 194,
+    "end_col_offset": 631,
+    "ja": "<strong><code>&larr;/&rarr;</code>:</strong> Xカーソル移動（<code>Mode</code> 保持で&plusmn;8px列ジャンプ）。<strong><code>A+&uarr;/&darr;</code>:</strong> フリーハンドペン（&plusmn;8）；<strong><code>A+&larr;/&rarr;</code>:</strong> 連続スイープ描画；<strong><code>Mode+A+&uarr;/&darr;</code>:</strong> 5列幅コサインブラシ；<strong><code>Mode+A</code> (2回):</strong> 2点ベクター直線（<code>L:XXX</code> 始点指定 &rarr; 接続）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#78",
+    "lineno": 195,
+    "col_offset": 13,
+    "end_lineno": 195,
+    "end_col_offset": 59,
+    "ja": "<strong>Row 2: 10種シェイパー</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#79",
+    "lineno": 195,
+    "col_offset": 139,
+    "end_lineno": 195,
+    "end_col_offset": 396,
+    "ja": "10種類の倍音波形を&plusmn;25%単位でブレンド（<code>A+&rarr;</code> で加算、<code>A+&larr;</code> で減算）：<em>Sine Wave, Saw Wave, Rev Saw, Square 50%, Pulse 25%, Triangle, Sub Octave, 5th Harmonic, Organ Draw, LFSR Noise</em>。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#80",
+    "lineno": 196,
+    "col_offset": 13,
+    "end_lineno": 196,
+    "end_col_offset": 53,
+    "ja": "<strong>Row 3: 17種DSP演算</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#81",
+    "lineno": 196,
+    "col_offset": 133,
+    "end_lineno": 196,
+    "end_col_offset": 533,
+    "ja": "<em>Smooth 3-Tap（平滑化）, Phase Invert（位相反転）, Normalize（正規化）, Half-Fold（半波折り返し）, Octave Up, Bitcrush 4B, Shift Phase（&plusmn;32位相シフト）, <strong>Undo Last Op（2段階アンドゥ）</strong>, Mirror/Sym, Clip/Drive, Time Reverse, Sub-Octave, DC Center, Ring Mod 2X, <strong>Morph &plusmn;1, Morph &plusmn;2, Morph &plusmn;3</strong></em>。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#82",
+    "lineno": 197,
+    "col_offset": 13,
+    "end_lineno": 197,
+    "end_col_offset": 65,
+    "ja": "<strong>Row 4: 10種ジェネレーター</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#83",
+    "lineno": 197,
+    "col_offset": 145,
+    "end_lineno": 197,
+    "end_col_offset": 353,
+    "ja": "バッファを100%クリーンな基本波形テンプレートで置換：<em>Clean Sine, Analog Saw, Reverse Saw, Square 50%, Pulse 25%, Pulse 12.5%, Triangle, Organ Draw, LFSR Noise, Silence 0.0</em>。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#84",
+    "lineno": 199,
+    "col_offset": 22,
+    "end_lineno": 199,
+    "end_col_offset": 763,
+    "ja": "<strong>内蔵CC0ウェーブテーブル (<code>WAV 00..16</code>):</strong> <code>00</code> Fairlight Choir &bull; <code>01</code> PPG Bell Wave &bull; <code>02</code> Super Saw Stack &bull; <code>03</code> Vox Formant Aah &bull; <code>04</code> Analog PWM Lead &bull; <code>05</code> Orchestra Hit &bull; <code>06</code> FM Metallic Clav &bull; <code>07</code> Sub Octave Sine &bull; <code>08</code> Detuned SuperSaw &bull; <code>09</code> Chorus Pulse PWM &bull; <code>10</code> Crystal Bell Tine &bull; <code>11</code> Additive Organ &bull; <code>12</code> Ensemble Choir II &bull; <code>13</code> Resonant Filter &bull; <code>14</code> Sub Octave Stack &bull; <code>15</code> Analog Brass II &bull; <code>16</code> Chorus PWM Lead。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#85",
+    "lineno": 200,
+    "col_offset": 18,
+    "end_lineno": 200,
+    "end_col_offset": 78,
+    "ja": "4. ライブ・リフ &amp; コードスケール検出器",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#86",
+    "lineno": 201,
+    "col_offset": 18,
+    "end_lineno": 201,
+    "end_col_offset": 62,
+    "ja": "起動: PAGE 2 &rarr; [SCALE DETECT] [L/R]",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#87",
+    "lineno": 202,
+    "col_offset": 20,
+    "end_lineno": 202,
+    "end_col_offset": 415,
+    "ja": "<strong>MIDI IN</strong>、<strong><code>start_dual_genesis_studio.py</code></strong>、または <strong>Pad 1 / Pad 2</strong> からのリアルタイム演奏音を<strong>4面128-MIDI内向きピンホイール鍵盤</strong>へ取り込み、正確なコード名と一致度の高い上位4スケール（<code>#1 FIT</code> 〜 <code>#4</code>）を即座に判定・表示します。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#88",
+    "lineno": 203,
+    "col_offset": 18,
+    "end_lineno": 203,
+    "end_col_offset": 26,
+    "ja": "操作",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#89",
+    "lineno": 203,
+    "col_offset": 28,
+    "end_lineno": 203,
+    "end_col_offset": 54,
+    "ja": "実機ボタン / キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#90",
+    "lineno": 203,
+    "col_offset": 56,
+    "end_lineno": 203,
+    "end_col_offset": 64,
+    "ja": "動作",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#91",
+    "lineno": 205,
+    "col_offset": 13,
+    "end_lineno": 205,
+    "end_col_offset": 89,
+    "ja": "<strong><code>[AUTO]</code> / <code>[LOCK]</code> &amp; クリア</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#92",
+    "lineno": 205,
+    "col_offset": 168,
+    "end_lineno": 205,
+    "end_col_offset": 487,
+    "ja": "<strong><code>A</code>:</strong> <code>[AUTO]</code>（外枠とスケールをリアルタイム自動切替）と <code>[LOCK]</code>（スケール固定のままコードと順位のみ更新）を切替。<strong><code>C</code> (<code>C:CLR</code>):</strong> MIDIパニック＋8音リングバッファ消去。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#93",
+    "lineno": 206,
+    "col_offset": 13,
+    "end_lineno": 206,
+    "end_col_offset": 62,
+    "ja": "<strong>メイントーラスへ戻る</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#94",
+    "lineno": 206,
+    "col_offset": 105,
+    "end_lineno": 206,
+    "end_col_offset": 411,
+    "ja": "設定画面（<code>F+Enter</code>）&rarr; <strong><code>PAGE 2</code></strong> を開き、<strong><code>EXIT DETECT</code></strong> にカーソルを合わせて <code>&larr;/&rarr;</code> を押すと、<code>#1 FIT</code> スケールを読み込んだ状態でトーラス画面へ戻ります。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#95",
+    "lineno": 208,
+    "col_offset": 18,
+    "end_lineno": 208,
+    "end_col_offset": 91,
+    "ja": "5. Linux MIDIスタジオ &amp; デュアル・メガドライブ連携",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#96",
+    "lineno": 210,
+    "col_offset": 20,
+    "end_lineno": 210,
+    "end_col_offset": 468,
+    "ja": "<strong>アーキテクチャ:</strong> <code>start_dual_genesis_studio.py</code> はLinux上でデュアル・メガドライブ（11音ポリフォニー）またはソロBlastEmインスタンスを起動し、2 ms間隔の <code>/proc/&lt;pid&gt;/mem</code> ポーリングで64バイトWork RAM TX/RX FIFOをブリッジ接続するとともに、ALSA MIDI（<code>aseqdump</code>）を <code>RAM_MIDI_FIFO</code> へ直接注入します。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#97",
+    "lineno": 211,
+    "col_offset": 18,
+    "end_lineno": 211,
+    "end_col_offset": 44,
+    "ja": "コマンド / ツール",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#98",
+    "lineno": 211,
+    "col_offset": 46,
+    "end_lineno": 211,
+    "end_col_offset": 85,
+    "ja": "セットアップ &amp; 使用方法",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#99",
+    "lineno": 213,
+    "col_offset": 66,
+    "end_lineno": 213,
+    "end_col_offset": 281,
+    "ja": "<strong>Slave</strong>（右下）＋ <strong>Master</strong>（左上）の2画面BlastEmを起動（<code>MASTER (TX)</code> + <code>SLAVE (RX)</code>：第1〜5音をMaster、第6〜11音をSlaveで発音）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#100",
+    "lineno": 214,
+    "col_offset": 90,
+    "end_lineno": 214,
+    "end_col_offset": 440,
+    "ja": "<strong><code>--unison</code>:</strong> 全ノートを両コンソールへミラー送信し重厚なステレオ重ねを実現。<strong><code>--solo</code>:</strong> ALSA MIDI対応の単独BlastEmウィンドウ起動。<strong><code>--link-src all</code>:</strong> MIDI入力とPad 1/2演奏の両方をSlaveへオーバーフロー転送。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#101",
+    "lineno": 215,
+    "col_offset": 13,
+    "end_lineno": 215,
+    "end_col_offset": 75,
+    "ja": "<strong>USB MIDIキーボード &amp; MIDIギター</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#102",
+    "lineno": 215,
+    "col_offset": 77,
+    "end_lineno": 215,
+    "end_col_offset": 570,
+    "ja": "USB-MIDIキーボード、シンセ（Roland Boutique JX-03等）、<strong>MIDIギター</strong>（Roland GK / Fishman / JamOrigin）を接続すると <code>aconnect -l</code> 経由で自動配線。ROM側 <strong>PAGE 2</strong> で通常ポリ演奏時は <strong><code>MIDI CHAN: ALL (OMNI)</code></strong>、6弦ギターの各弦（MIDI Ch 1〜6）に独立したFM音色とピッチベンドを割り当てる場合は <strong><code>MIDI MODE: GM MULTI</code></strong> を選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_editors_ja.py#103",
+    "lineno": 216,
+    "col_offset": 84,
+    "end_lineno": 216,
+    "end_col_offset": 574,
+    "ja": "<strong><code>vkeybd &amp;</code></strong> で画面上のQWERTY／マウスMIDIピアノを起動し、<strong><code>aconnectgui &amp;</code></strong> で <code>Virtual Keyboard</code>・MIDIギター・DAWから <code>aseqdump</code> クライアントポートへ視覚的にパッチケーブルを接続できます。<em>（実機DE-9アダプタ、チームプレイヤー、3線クロスリンクケーブルの詳細はハードウェアMIDIビルドガイドを参照。）</em>",
+    "trans": ""
+  }
+]

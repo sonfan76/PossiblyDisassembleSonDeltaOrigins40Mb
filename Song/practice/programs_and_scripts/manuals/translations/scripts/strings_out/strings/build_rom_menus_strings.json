@@ -1,0 +1,1118 @@
+[
+  {
+    "id": "build_rom_menus_ja.py#0",
+    "lineno": 215,
+    "col_offset": 20,
+    "end_lineno": 215,
+    "end_col_offset": 98,
+    "ja": "設定メニュー &amp; ワークステーション構成 (PAGES 1&ndash;4)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#1",
+    "lineno": 216,
+    "col_offset": 18,
+    "end_lineno": 216,
+    "end_col_offset": 115,
+    "ja": "PAGE 1（音響・合成）、PAGE 2（MIDI）、PAGE 3（リンク・自動演奏）&amp; INST",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#2",
+    "lineno": 217,
+    "col_offset": 20,
+    "end_lineno": 217,
+    "end_col_offset": 48,
+    "ja": "設定リファレンス A",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#3",
+    "lineno": 218,
+    "col_offset": 21,
+    "end_lineno": 218,
+    "end_col_offset": 116,
+    "ja": "ソニック風設定オーバーレイ &mdash; 開閉・ナビゲーション・終了方法",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#4",
+    "lineno": 219,
+    "col_offset": 19,
+    "end_lineno": 219,
+    "end_col_offset": 39,
+    "ja": "メニュー操作",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#5",
+    "lineno": 219,
+    "col_offset": 41,
+    "end_lineno": 219,
+    "end_col_offset": 75,
+    "ja": "メガドライブ実機 (Pad 1)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#6",
+    "lineno": 219,
+    "col_offset": 77,
+    "end_lineno": 219,
+    "end_col_offset": 100,
+    "ja": "BlastEm / Kega キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#7",
+    "lineno": 219,
+    "col_offset": 102,
+    "end_lineno": 219,
+    "end_col_offset": 131,
+    "ja": "ナビゲーション動作",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#8",
+    "lineno": 221,
+    "col_offset": 13,
+    "end_lineno": 221,
+    "end_col_offset": 50,
+    "ja": "<strong>メニュー開閉</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#9",
+    "lineno": 221,
+    "col_offset": 115,
+    "end_lineno": 221,
+    "end_col_offset": 306,
+    "ja": "<strong>先に Mode を押したまま Start</strong>（<code>F</code> の後に <code>Enter</code>）を押すと、スケール再生を起動せずに設定画面を開閉できます。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#10",
+    "lineno": 222,
+    "col_offset": 13,
+    "end_lineno": 222,
+    "end_col_offset": 50,
+    "ja": "<strong>クイック終了</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#11",
+    "lineno": 222,
+    "col_offset": 52,
+    "end_lineno": 222,
+    "end_col_offset": 132,
+    "ja": "<strong>B</strong> または <strong>C</strong> <em>(または EXIT MENU)</em>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#12",
+    "lineno": 222,
+    "col_offset": 134,
+    "end_lineno": 222,
+    "end_col_offset": 183,
+    "ja": "<strong>S</strong> または <strong>D</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#13",
+    "lineno": 222,
+    "col_offset": 185,
+    "end_lineno": 222,
+    "end_col_offset": 298,
+    "ja": "設定オーバーレイを即座に閉じ、元の画面に戻ります（サブエディタ内を除く）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#14",
+    "lineno": 223,
+    "col_offset": 13,
+    "end_lineno": 223,
+    "end_col_offset": 50,
+    "ja": "<strong>行 / タブ移動</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#15",
+    "lineno": 223,
+    "col_offset": 52,
+    "end_lineno": 223,
+    "end_col_offset": 116,
+    "ja": "<strong>&uarr; / &darr;</strong> <em>(方向キー上下)</em>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#16",
+    "lineno": 223,
+    "col_offset": 118,
+    "end_lineno": 223,
+    "end_col_offset": 176,
+    "ja": "<strong>&uarr; / &darr;</strong> <em>(矢印キー)</em>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#17",
+    "lineno": 223,
+    "col_offset": 178,
+    "end_lineno": 223,
+    "end_col_offset": 378,
+    "ja": "<code>&gt;</code> カーソルを行間で上下移動。01行目から <strong>&uarr;</strong> を押すと上部の<strong>タブバー</strong>（<code>PAGE 1..INST</code>）を選択します。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#18",
+    "lineno": 224,
+    "col_offset": 13,
+    "end_lineno": 224,
+    "end_col_offset": 56,
+    "ja": "<strong>タブ切替 / 値変更</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#19",
+    "lineno": 224,
+    "col_offset": 58,
+    "end_lineno": 224,
+    "end_col_offset": 122,
+    "ja": "<strong>&larr; / &rarr;</strong> <em>(方向キー左右)</em>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#20",
+    "lineno": 224,
+    "col_offset": 124,
+    "end_lineno": 224,
+    "end_col_offset": 182,
+    "ja": "<strong>&larr; / &rarr;</strong> <em>(矢印キー)</em>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#21",
+    "lineno": 224,
+    "col_offset": 184,
+    "end_lineno": 224,
+    "end_col_offset": 384,
+    "ja": "上部<strong>タブバー</strong>選択中は <code>PAGE 1</code>・<code>PAGE 2</code>・<code>PAGE 3</code>・<code>INST</code> を切替。各項目行では設定値を循環変更します。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#22",
+    "lineno": 225,
+    "col_offset": 13,
+    "end_lineno": 225,
+    "end_col_offset": 56,
+    "ja": "<strong>スロット即時切替</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#23",
+    "lineno": 225,
+    "col_offset": 58,
+    "end_lineno": 225,
+    "end_col_offset": 99,
+    "ja": "<strong>A</strong> <em>(短押し)</em>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#24",
+    "lineno": 225,
+    "col_offset": 123,
+    "end_lineno": 225,
+    "end_col_offset": 290,
+    "ja": "設定画面を開いたまま <code>[GTR]</code> &rarr; <code>[PNO]</code> &rarr; <code>[PCM]</code> を循環切替（<code>MENU A BTN: SLOT CYCLE</code> 時）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#25",
+    "lineno": 227,
+    "col_offset": 23,
+    "end_lineno": 227,
+    "end_col_offset": 138,
+    "ja": "PAGE 1 &mdash; ハーモニー・アルペジオ・タイミング・音律・表示・操作設定 (全22項目)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#26",
+    "lineno": 228,
+    "col_offset": 23,
+    "end_lineno": 228,
+    "end_col_offset": 40,
+    "ja": "設定ラベル",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#27",
+    "lineno": 228,
+    "col_offset": 42,
+    "end_lineno": 228,
+    "end_col_offset": 84,
+    "ja": "選択可能な値 &amp; 初期値 [def]",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#28",
+    "lineno": 228,
+    "col_offset": 86,
+    "end_lineno": 228,
+    "end_col_offset": 127,
+    "ja": "音楽的・ハードウェア的機能",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#29",
+    "lineno": 230,
+    "col_offset": 126,
+    "end_lineno": 230,
+    "end_col_offset": 227,
+    "ja": "[HARM]・[T+HRM]・[ARPH]・[TARPH] モードで主音の上に重ねるスケール度数音程。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#30",
+    "lineno": 231,
+    "col_offset": 85,
+    "end_lineno": 231,
+    "end_col_offset": 174,
+    "ja": "アルペジエーター奏法で和音を押さえた際のアルペジオ発音順。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#31",
+    "lineno": 232,
+    "col_offset": 121,
+    "end_lineno": 232,
+    "end_col_offset": 230,
+    "ja": "[DUAL]/[TRIPL] 重ね発音時のF-Numberピッチ微調整幅（アナログコーラス的な厚み）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#32",
+    "lineno": 233,
+    "col_offset": 93,
+    "end_lineno": 233,
+    "end_col_offset": 196,
+    "ja": "Pad 1 Mode を押さなくても持続音に自動適用されるピッチビブラートの深さ。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#33",
+    "lineno": 234,
+    "col_offset": 114,
+    "end_lineno": 234,
+    "end_col_offset": 226,
+    "ja": "Pad 1 Mode ワウおよびパッチの AMS/FMS が使用するYM2612ハードウェアLFO周波数・深度。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#34",
+    "lineno": 235,
+    "col_offset": 110,
+    "end_lineno": 235,
+    "end_col_offset": 210,
+    "ja": "マルチチャンネル奏法時に演奏音の上下へ倍音FMチャイムボイスを追加。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#35",
+    "lineno": 236,
+    "col_offset": 91,
+    "end_lineno": 236,
+    "end_col_offset": 200,
+    "ja": "[PCM] ウェーブテーブル発音に対するZ80 DACエコー遅延時間（60Hzフレーム単位）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#36",
+    "lineno": 237,
+    "col_offset": 71,
+    "end_lineno": 237,
+    "end_col_offset": 183,
+    "ja": "モノフォニックZ80 DAC [PCM] チャンネルで複数キーが重なった際の優先発音ルール。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#37",
+    "lineno": 238,
+    "col_offset": 77,
+    "end_lineno": 238,
+    "end_col_offset": 178,
+    "ja": "Z80 DACサンプルレートをYM2612/PSG音程に同期させる微調整クロック定数 (K)。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#38",
+    "lineno": 239,
+    "col_offset": 77,
+    "end_lineno": 239,
+    "end_col_offset": 183,
+    "ja": "50Hz PAL版メガドライブ実機におけるVBlankタイマーおよびピッチテーブル補正。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#39",
+    "lineno": 240,
+    "col_offset": 88,
+    "end_lineno": 240,
+    "end_col_offset": 192,
+    "ja": "ポリフォニックボイスおよびステレオディレイのYM2612左右パンニング定位。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#40",
+    "lineno": 241,
+    "col_offset": 69,
+    "end_lineno": 241,
+    "end_col_offset": 179,
+    "ja": "現代の12平均律（12-TET）とジャン＝フィリップ・ラモーの1726年古典音律を切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#41",
+    "lineno": 242,
+    "col_offset": 61,
+    "end_lineno": 242,
+    "end_col_offset": 179,
+    "ja": "ラモー1726音律の純正3度をハ長調/ハ短調に固定するか、現在の主音（Root Key）に追従。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#42",
+    "lineno": 243,
+    "col_offset": 66,
+    "end_lineno": 243,
+    "end_col_offset": 182,
+    "ja": "現在の主音（トニック）をトーラス環および下部ストリップ上で強調表示する範囲。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#43",
+    "lineno": 244,
+    "col_offset": 93,
+    "end_lineno": 244,
+    "end_col_offset": 221,
+    "ja": "メイン画面のトーラス環＆ストリップ形状レイアウト（大型リング表示／コンパクト表示）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#44",
+    "lineno": 245,
+    "col_offset": 82,
+    "end_lineno": 245,
+    "end_col_offset": 193,
+    "ja": "トーラスストリップおよび指板表示における0フレット（ナット線）の枠線描画。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#45",
+    "lineno": 246,
+    "col_offset": 90,
+    "end_lineno": 246,
+    "end_col_offset": 196,
+    "ja": "[GTR] FM音色パッチにリアルタイムで適用されるYM2612オペレーター変調ワープ。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#46",
+    "lineno": 247,
+    "col_offset": 90,
+    "end_lineno": 247,
+    "end_col_offset": 196,
+    "ja": "[PNO] FM音色パッチにリアルタイムで適用されるYM2612オペレーター変調ワープ。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#47",
+    "lineno": 248,
+    "col_offset": 89,
+    "end_lineno": 248,
+    "end_col_offset": 195,
+    "ja": "全60スケールの並び順を変更（教本順／埋もれ順／明→暗モーダル輝度順）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#48",
+    "lineno": 249,
+    "col_offset": 64,
+    "end_lineno": 249,
+    "end_col_offset": 190,
+    "ja": "設定画面内でPad 1 Aを短押しした際、[GTR]/[PNO]/[PCM]切替にするか度数 -3 試奏にするかを選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#49",
+    "lineno": 250,
+    "col_offset": 62,
+    "end_lineno": 250,
+    "end_col_offset": 213,
+    "ja": "Pad 1 A/B/Cをユーティリティ操作（スロット/主音/ベンド）にするか、Xより下の度数 -3, -2, -1 演奏にするか切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#50",
+    "lineno": 251,
+    "col_offset": 69,
+    "end_lineno": 251,
+    "end_col_offset": 157,
+    "ja": "拡張ROMティアに収録された外部WOPN2またはTFI音色バンクを選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#51",
+    "lineno": 253,
+    "col_offset": 22,
+    "end_lineno": 253,
+    "end_col_offset": 320,
+    "ja": "<strong>一括リセット &amp; 終了フッター:</strong> Page 1最下部の23〜24行目には <strong><code>[RESET ALL]</code></strong>（<code>&larr;/&rarr;</code> でPage 1〜3の全設定を工場出荷状態へ初期化）と <strong><code>[EXIT MENU]</code></strong> があります。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#52",
+    "lineno": 254,
+    "col_offset": 20,
+    "end_lineno": 254,
+    "end_col_offset": 119,
+    "ja": "設定メニュー &mdash; PAGE 2 (MIDI・サステイン・GMマルチ &amp; スケール検出)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#53",
+    "lineno": 255,
+    "col_offset": 18,
+    "end_lineno": 255,
+    "end_col_offset": 129,
+    "ja": "MIDIルーティング・GMマルチティンバー制御 &amp; ライブスケール検出器ランチャー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#54",
+    "lineno": 256,
+    "col_offset": 20,
+    "end_lineno": 256,
+    "end_col_offset": 48,
+    "ja": "設定リファレンス B",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#55",
+    "lineno": 257,
+    "col_offset": 24,
+    "end_lineno": 257,
+    "end_col_offset": 152,
+    "ja": "PAGE 2 &mdash; カラーテーマ・MIDIルーティング・サステイン・GMマルチ &amp; スケール検出 (全15行)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#56",
+    "lineno": 258,
+    "col_offset": 24,
+    "end_lineno": 258,
+    "end_col_offset": 41,
+    "ja": "設定ラベル",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#57",
+    "lineno": 258,
+    "col_offset": 43,
+    "end_lineno": 258,
+    "end_col_offset": 85,
+    "ja": "選択可能な値 &amp; 初期値 [def]",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#58",
+    "lineno": 258,
+    "col_offset": 87,
+    "end_lineno": 258,
+    "end_col_offset": 118,
+    "ja": "MIDI &amp; 画面表示動作",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#59",
+    "lineno": 260,
+    "col_offset": 107,
+    "end_lineno": 260,
+    "end_col_offset": 184,
+    "ja": "全画面およびHUD枠線の8種VDP CRAMカラーパレットを切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#60",
+    "lineno": 261,
+    "col_offset": 76,
+    "end_lineno": 261,
+    "end_col_offset": 231,
+    "ja": "SYNTH (14): 現在の奏法モード経由で発音 / 5-VOICE: 5音ポリFM固定 / GM MULTI: 16ch独立音色・ベンド（MIDIギターに最適）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#61",
+    "lineno": 262,
+    "col_offset": 80,
+    "end_lineno": 262,
+    "end_col_offset": 223,
+    "ja": "CHROMATIC: 1:1半音階 / SCALE LOCK: 入力音を現在のスケールへ自動補正 / WHITE-&gt;SCALE: 白鍵C..Bを度数1..7へ割当。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#62",
+    "lineno": 263,
+    "col_offset": 74,
+    "end_lineno": 263,
+    "end_col_offset": 209,
+    "ja": "Port 2にDE-9 MIDIアダプタ接続時は MIDI LOCKED に設定し、待機信号によるコントローラー誤入力を防止。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#63",
+    "lineno": 264,
+    "col_offset": 118,
+    "end_lineno": 264,
+    "end_col_offset": 253,
+    "ja": "MIDI CC64ペダル（またはペダル不要の自動ラッチ）で制御する7種類のサステイン／ラッチエンジン。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#64",
+    "lineno": 265,
+    "col_offset": 70,
+    "end_lineno": 265,
+    "end_col_offset": 188,
+    "ja": "ラッチ保持されたMIDIノートの安全自動リリース時間（60Hzフレーム単位；720F = 12秒）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#65",
+    "lineno": 266,
+    "col_offset": 72,
+    "end_lineno": 266,
+    "end_col_offset": 176,
+    "ja": "メインHUD上にサステイン／ラッチ状態バッジとカウントダウンバーを表示。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#66",
+    "lineno": 267,
+    "col_offset": 68,
+    "end_lineno": 267,
+    "end_col_offset": 181,
+    "ja": "受信MIDIチャンネルをフィルタリング（全16chを受信する GM MULTI モードでは無効）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#67",
+    "lineno": 268,
+    "col_offset": 83,
+    "end_lineno": 268,
+    "end_col_offset": 211,
+    "ja": "MIDIプログラムチェンジ受信時にWOPN2 GM音色と内蔵CC0 FMプリセットのどちらを読み込むか選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#68",
+    "lineno": 269,
+    "col_offset": 68,
+    "end_lineno": 269,
+    "end_col_offset": 154,
+    "ja": "プログラムチェンジで使用するGeneral MIDIバンクマップを選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#69",
+    "lineno": 270,
+    "col_offset": 71,
+    "end_lineno": 270,
+    "end_col_offset": 190,
+    "ja": "MIDIチャンネル10の打楽器ノートをZ80 808 PCM + SN76489ノイズドラムキットへルーティング。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#70",
+    "lineno": 271,
+    "col_offset": 81,
+    "end_lineno": 271,
+    "end_col_offset": 232,
+    "ja": "MIDI CC7（チャンネル音量TLスケーリング）および CC10（ステレオL/C/Rパンニング）のリアルタイム制御を有効化。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#71",
+    "lineno": 272,
+    "col_offset": 75,
+    "end_lineno": 272,
+    "end_col_offset": 194,
+    "ja": "受信MIDIノートオンのベロシティに応じてYM2612キャリアTL減衰量をダイナミックに変化。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#72",
+    "lineno": 273,
+    "col_offset": 71,
+    "end_lineno": 273,
+    "end_col_offset": 180,
+    "ja": "Page 2最下部の隠し機能：Pad 1 X/Y/Zで30Hz/15Hzマンドリン・トレモロ連打を有効化！",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#73",
+    "lineno": 274,
+    "col_offset": 52,
+    "end_lineno": 274,
+    "end_col_offset": 144,
+    "ja": "4面128-MIDI風車型のライブ・リフ＆コードスケール検出画面を起動。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#74",
+    "lineno": 276,
+    "col_offset": 24,
+    "end_lineno": 276,
+    "end_col_offset": 130,
+    "ja": "MIDIサステインモード &amp; GMマルチティンバー・ルーティング解説 (PAGE 2 詳細)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#75",
+    "lineno": 277,
+    "col_offset": 19,
+    "end_lineno": 277,
+    "end_col_offset": 31,
+    "ja": "MIDI機能",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#76",
+    "lineno": 277,
+    "col_offset": 33,
+    "end_lineno": 277,
+    "end_col_offset": 68,
+    "ja": "ライブ演奏での動作詳細",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#77",
+    "lineno": 279,
+    "col_offset": 87,
+    "end_lineno": 279,
+    "end_col_offset": 303,
+    "ja": "<code>HOLD</code> はCC64ペダルを離すまで全音を持続。<code>SOSTENUTO</code> はCC64を踏んだ瞬間に押さえていた音だけを持続させ、後から弾く旋律音には影響しません。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#78",
+    "lineno": 280,
+    "col_offset": 99,
+    "end_lineno": 280,
+    "end_col_offset": 383,
+    "ja": "サステインペダルなしでハンズフリー持続：<code>1-NOTE</code> は単音ドローンを固定、<code>CHORD</code> は新しい打鍵ごとに和音を入替、<code>ADD</code> は最大5音まで重ね、<code>TOGGLE</code> は打鍵ごとに個別オン/オフ。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#79",
+    "lineno": 281,
+    "col_offset": 13,
+    "end_lineno": 281,
+    "end_col_offset": 73,
+    "ja": "<strong><code>GM MULTI</code> (16チャンネル)</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#80",
+    "lineno": 281,
+    "col_offset": 75,
+    "end_lineno": 281,
+    "end_col_offset": 301,
+    "ja": "MIDIチャンネル1〜16に独立したYM2612/PSG/PCMボイス・ピッチベンド・CC7音量・CC10定位を割り当てます。6弦MIDIギター（Ch 1〜6）やマルチトラックシーケンサーに最適です。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#81",
+    "lineno": 282,
+    "col_offset": 13,
+    "end_lineno": 282,
+    "end_col_offset": 61,
+    "ja": "<strong>隠し23行目マンドリン</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#82",
+    "lineno": 282,
+    "col_offset": 63,
+    "end_lineno": 282,
+    "end_col_offset": 288,
+    "ja": "Page 2の13行目より下へスクロールして23行目（<code>` / [*] / [+] / [-]</code>）を選ぶと、Pad 1 <code>X/Y/Z</code> で30Hz/15Hzの高速マンドリン・トレモロピッキングが発動します！",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#83",
+    "lineno": 284,
+    "col_offset": 20,
+    "end_lineno": 284,
+    "end_col_offset": 123,
+    "ja": "設定メニュー &mdash; PAGE 3 (リンク・アトラス・自動演奏) &amp; PAGE 4 (INSTタブ)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#84",
+    "lineno": 285,
+    "col_offset": 18,
+    "end_lineno": 285,
+    "end_col_offset": 144,
+    "ja": "実機リンク通信・ギターアトラス表示・スケールラン自動演奏 &amp; ローリング音源ホイール",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#85",
+    "lineno": 286,
+    "col_offset": 20,
+    "end_lineno": 286,
+    "end_col_offset": 48,
+    "ja": "設定リファレンス C",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#86",
+    "lineno": 287,
+    "col_offset": 24,
+    "end_lineno": 287,
+    "end_col_offset": 140,
+    "ja": "PAGE 3 &mdash; ハードウェアリンク・ギターアトラス表示 &amp; スケールラン設定 (全19行)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#87",
+    "lineno": 288,
+    "col_offset": 24,
+    "end_lineno": 288,
+    "end_col_offset": 41,
+    "ja": "設定ラベル",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#88",
+    "lineno": 288,
+    "col_offset": 43,
+    "end_lineno": 288,
+    "end_col_offset": 85,
+    "ja": "選択可能な値 &amp; 初期値 [def]",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#89",
+    "lineno": 288,
+    "col_offset": 87,
+    "end_lineno": 288,
+    "end_col_offset": 134,
+    "ja": "リンク・指板・シーケンサー機能",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#90",
+    "lineno": 290,
+    "col_offset": 72,
+    "end_lineno": 290,
+    "end_col_offset": 189,
+    "ja": "トーラスストリップおよび縦型ギターアトラスの0フレット（ナットバー）色を設定。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#91",
+    "lineno": 291,
+    "col_offset": 89,
+    "end_lineno": 291,
+    "end_col_offset": 216,
+    "ja": "Pad 1 B を押した際の主音（ルートキー）進行幅を設定（6音サークル／半音／5度圏／4度圏）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#92",
+    "lineno": 292,
+    "col_offset": 92,
+    "end_lineno": 292,
+    "end_col_offset": 244,
+    "ja": "メガドライブ2台接続による11音ポリフォニー（Master 1〜5音 / Slave 6〜11音）またはユニゾンステレオ動作を設定。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#93",
+    "lineno": 293,
+    "col_offset": 69,
+    "end_lineno": 293,
+    "end_col_offset": 205,
+    "ja": "Slave側メガドライブへ送出する対象をMIDI IN入力のみにするか、MIDI＋Pad 1/2演奏の両方にするか選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#94",
+    "lineno": 294,
+    "col_offset": 77,
+    "end_lineno": 294,
+    "end_col_offset": 208,
+    "ja": "Port 1接続のセガ・チームプレイヤー4ポートマルチタップを有効化（Sub-Port 1A = Pad 1、1B = Pad 2）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#95",
+    "lineno": 295,
+    "col_offset": 76,
+    "end_lineno": 295,
+    "end_col_offset": 198,
+    "ja": "初期型メガドライブ（Model 1）背面のDE-9 EXTポート経由のシリアルリンク送受信を有効化。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#96",
+    "lineno": 296,
+    "col_offset": 57,
+    "end_lineno": 296,
+    "end_col_offset": 188,
+    "ja": "ギターアトラスの指板表示を標準フラット木目とイングヴェイ風スキャロップ指板陰影で切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#97",
+    "lineno": 297,
+    "col_offset": 73,
+    "end_lineno": 297,
+    "end_col_offset": 193,
+    "ja": "縦型ギターアトラス上部にある2オクターブ・ピアノロール鍵盤の配色スタイルを設定。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#98",
+    "lineno": 298,
+    "col_offset": 83,
+    "end_lineno": 298,
+    "end_col_offset": 215,
+    "ja": "指板の木目パレット（ローズウッド／エボニー）または3オクターブ色分けスケール表示を選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#99",
+    "lineno": 299,
+    "col_offset": 74,
+    "end_lineno": 299,
+    "end_col_offset": 193,
+    "ja": "ライブ演奏時に指板およびピアノロール上で発音ノートが光るハイライト演出を選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#100",
+    "lineno": 300,
+    "col_offset": 67,
+    "end_lineno": 300,
+    "end_col_offset": 204,
+    "ja": "全24フレットの同名オクターブすべてを点灯させるか、正確な実音MIDIピッチのみ点灯させるか切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#101",
+    "lineno": 301,
+    "col_offset": 69,
+    "end_lineno": 301,
+    "end_col_offset": 203,
+    "ja": "ギターアトラスのスケール構成音ドットを非表示にし、ブラインド指板把握＆耳コピ訓練に対応。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#102",
+    "lineno": 302,
+    "col_offset": 83,
+    "end_lineno": 302,
+    "end_col_offset": 193,
+    "ja": "ネック横の3段階オクターブ濃淡フレット番号列（0..24）の表示スタイルを制御。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#103",
+    "lineno": 303,
+    "col_offset": 131,
+    "end_lineno": 303,
+    "end_col_offset": 242,
+    "ja": "Pad 1 Start（Enter）押下またはスケールラン起動時に演奏されるメロディパターン。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#104",
+    "lineno": 304,
+    "col_offset": 100,
+    "end_lineno": 304,
+    "end_col_offset": 206,
+    "ja": "スケールラン・シーケンサーのステップ速度（1音あたりの60Hzフレーム数）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#105",
+    "lineno": 305,
+    "col_offset": 89,
+    "end_lineno": 305,
+    "end_col_offset": 169,
+    "ja": "スケールラン・シーケンサーが走査するオクターブ範囲。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#106",
+    "lineno": 306,
+    "col_offset": 73,
+    "end_lineno": 306,
+    "end_col_offset": 189,
+    "ja": "スケールランを1回だけ再生するか、再度Startを押すまで連続ループ再生するか選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#107",
+    "lineno": 307,
+    "col_offset": 92,
+    "end_lineno": 307,
+    "end_col_offset": 196,
+    "ja": "連続するスケールラン・ステップ間のノート発音長（ゲートタイム比率）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#108",
+    "lineno": 308,
+    "col_offset": 78,
+    "end_lineno": 308,
+    "end_col_offset": 235,
+    "ja": "LINK ROLE が OFF の時に表示：スケールラン開始音高を現在の主音に追従させるか、C固定／MIDIトリガーにするか選択。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#109",
+    "lineno": 310,
+    "col_offset": 24,
+    "end_lineno": 310,
+    "end_col_offset": 125,
+    "ja": "PAGE 4 (INSTタブ) &mdash; 3連ローリング音源ホイール &amp; サブ画面ランチャー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#110",
+    "lineno": 311,
+    "col_offset": 26,
+    "end_lineno": 311,
+    "end_col_offset": 353,
+    "ja": "<strong><code>GTR</code></strong>（FMスロット1）・<strong><code>PNO</code></strong>（FMスロット2）・<strong><code>PCM</code></strong>（Z80 DACウェーブテーブル・スロット3）の独立ローリングドラムホイール3基と、下部の全画面モードランチャー2項目を表示します：",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#111",
+    "lineno": 312,
+    "col_offset": 19,
+    "end_lineno": 312,
+    "end_col_offset": 33,
+    "ja": "操作 / 行",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#112",
+    "lineno": 312,
+    "col_offset": 35,
+    "end_lineno": 312,
+    "end_col_offset": 61,
+    "ja": "実機ボタン / キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#113",
+    "lineno": 312,
+    "col_offset": 63,
+    "end_lineno": 312,
+    "end_col_offset": 87,
+    "ja": "INSTタブ内の動作",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#114",
+    "lineno": 314,
+    "col_offset": 13,
+    "end_lineno": 314,
+    "end_col_offset": 68,
+    "ja": "<strong>ホイール / ランチャー選択</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#115",
+    "lineno": 314,
+    "col_offset": 70,
+    "end_lineno": 314,
+    "end_col_offset": 115,
+    "ja": "<code>&uarr; / &darr;</code> (矢印キー)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#116",
+    "lineno": 314,
+    "col_offset": 117,
+    "end_lineno": 314,
+    "end_col_offset": 362,
+    "ja": "<strong><code>GTR</code></strong>・<strong><code>PNO</code></strong>・<strong><code>PCM</code></strong>・<strong><code>GUITAR ATLAS</code></strong>・<strong><code>FM SYNTH ED / WAV SYNTH ED</code></strong> 間でフォーカスを移動。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#117",
+    "lineno": 315,
+    "col_offset": 13,
+    "end_lineno": 315,
+    "end_col_offset": 65,
+    "ja": "<strong>パッチ / 波形スクロール</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#118",
+    "lineno": 315,
+    "col_offset": 135,
+    "end_lineno": 315,
+    "end_col_offset": 432,
+    "ja": "<strong><code>&larr;/&rarr;</code>:</strong> &plusmn;1音色/波形 &bull; <strong><code>A+&larr;/&rarr;</code>:</strong> &plusmn;10 &bull; <strong><code>Mode+&larr;/&rarr;</code>:</strong> &plusmn;100 &bull; <strong><code>A+Mode+&larr;/&rarr;</code>:</strong> &plusmn;1,000（即時試聴）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#119",
+    "lineno": 316,
+    "col_offset": 13,
+    "end_lineno": 316,
+    "end_col_offset": 62,
+    "ja": "<strong>スロット別オクターブ</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#120",
+    "lineno": 316,
+    "col_offset": 125,
+    "end_lineno": 316,
+    "end_col_offset": 310,
+    "ja": "選択中の <code>GTR</code>・<code>PNO</code>・<code>PCM</code> スロットごとに独立した初期オクターブ（<code>OCT:1</code>&ndash;<code>OCT:7</code>）を設定。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#121",
+    "lineno": 317,
+    "col_offset": 13,
+    "end_lineno": 317,
+    "end_col_offset": 53,
+    "ja": "<strong>サブ画面の起動</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#122",
+    "lineno": 317,
+    "col_offset": 55,
+    "end_lineno": 317,
+    "end_col_offset": 100,
+    "ja": "最下部2行で <code>&larr;/&rarr;</code>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_menus_ja.py#123",
+    "lineno": 317,
+    "col_offset": 102,
+    "end_lineno": 317,
+    "end_col_offset": 440,
+    "ja": "<strong><code>GUITAR ATLAS [PRESS L/R]</code></strong> で24フレット指板アトラスとトーラス表示を切替。<strong><code>FM SYNTH ED / WAV SYNTH ED</code></strong> で4オペFMエディタ（<code>GTR</code>/<code>PNO</code>選択時）または1,024サンプルWAVエディタ（<code>PCM</code>選択時）を起動。",
+    "trans": ""
+  }
+]

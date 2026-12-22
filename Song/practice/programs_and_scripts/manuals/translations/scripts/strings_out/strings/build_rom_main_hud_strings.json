@@ -1,0 +1,551 @@
+[
+  {
+    "id": "build_rom_main_hud_ja.py#0",
+    "lineno": 87,
+    "col_offset": 20,
+    "end_lineno": 87,
+    "end_col_offset": 99,
+    "ja": "メイン画面 HUD・音源エンジン &amp; パフォーマンスモード",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#1",
+    "lineno": 88,
+    "col_offset": 18,
+    "end_lineno": 88,
+    "end_col_offset": 173,
+    "ja": "12音トーラス構造・音源スロット・14種の奏法/アルペジオ・PSGレイヤー・ステレオディレイ・808グルーヴ &amp; 音律",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#2",
+    "lineno": 89,
+    "col_offset": 20,
+    "end_lineno": 89,
+    "end_col_offset": 49,
+    "ja": "ライブ演奏エンジン",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#3",
+    "lineno": 90,
+    "col_offset": 20,
+    "end_lineno": 90,
+    "end_col_offset": 100,
+    "ja": "メイン 12音トーラス演奏画面 &amp; リアルタイム HUD 構造図",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#4",
+    "lineno": 91,
+    "col_offset": 22,
+    "end_lineno": 91,
+    "end_col_offset": 51,
+    "ja": "表示モード: BOOK LARGE",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#5",
+    "lineno": 92,
+    "col_offset": 16,
+    "end_lineno": 92,
+    "end_col_offset": 45,
+    "ja": "1. 上部ヘッダーバー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#6",
+    "lineno": 93,
+    "col_offset": 16,
+    "end_lineno": 93,
+    "end_col_offset": 192,
+    "ja": "スケール番号 (01/60)、スケール名、選択スロット <code>[GTR]</code>/<code>[PNO]</code>/<code>[PCM]</code>、主音 <code>[C]..[B]</code>、W/H音程構成。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#7",
+    "lineno": 94,
+    "col_offset": 16,
+    "end_lineno": 94,
+    "end_col_offset": 74,
+    "ja": "2. 12音トーラス環 &amp; 16セル・ストリップ",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#8",
+    "lineno": 95,
+    "col_offset": 16,
+    "end_lineno": 95,
+    "end_col_offset": 204,
+    "ja": "トーラス: 構成音を紫で表示（発音時に明滅）。ストリップ: セル0は濃い主音色＋1フレット前に灰色のナット線、12..15はオクターブ継続。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#9",
+    "lineno": 96,
+    "col_offset": 16,
+    "end_lineno": 96,
+    "end_col_offset": 67,
+    "ja": "3. シンセ &amp; エンジン状態ブロック",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#10",
+    "lineno": 97,
+    "col_offset": 16,
+    "end_lineno": 97,
+    "end_col_offset": 170,
+    "ja": "選択中の音色/波形名、オクターブ (1-7)、基準周波数 Hz、奏法 <code>[POLY..ARP]</code>、808グルーヴ <code>[OFF..HMR]</code>。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#11",
+    "lineno": 98,
+    "col_offset": 16,
+    "end_lineno": 98,
+    "end_col_offset": 67,
+    "ja": "4. レイヤー・音律 &amp; ライブI/Oバー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#12",
+    "lineno": 99,
+    "col_offset": 16,
+    "end_lineno": 99,
+    "end_col_offset": 169,
+    "ja": "PSGハーモニー層、ステレオディレイ、サステイン/リンク表示、クイック操作凡例、CC0パブリックドメイン表記。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#13",
+    "lineno": 100,
+    "col_offset": 18,
+    "end_lineno": 100,
+    "end_col_offset": 86,
+    "ja": "1. 3つの音源エンジンスロット (PAD 1 A で循環切替)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#14",
+    "lineno": 102,
+    "col_offset": 18,
+    "end_lineno": 102,
+    "end_col_offset": 29,
+    "ja": "HUD表示",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#15",
+    "lineno": 102,
+    "col_offset": 31,
+    "end_lineno": 102,
+    "end_col_offset": 70,
+    "ja": "エンジン &amp; ハードウェア",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#16",
+    "lineno": 102,
+    "col_offset": 72,
+    "end_lineno": 102,
+    "end_col_offset": 129,
+    "ja": "機能・音色収録数 &amp; リアルタイム制御",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#17",
+    "lineno": 104,
+    "col_offset": 35,
+    "end_lineno": 104,
+    "end_col_offset": 95,
+    "ja": "<strong>FM スロット 1 (ギター / リード)</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#18",
+    "lineno": 104,
+    "col_offset": 97,
+    "end_lineno": 104,
+    "end_col_offset": 457,
+    "ja": "YM2612 4オペレーターFM音源（ボイス1〜5）。内蔵CC0音色40種（<code>00..39</code>）、WOPN2 GM音色128種（<code>128..255</code>）、最大240万種の <code>.tfi</code> 音色（<code>512+</code>）、RAM <code>USR</code> 128音色にアクセス。独立オクターブ（<code>OCT: 1..7</code>）&amp; <code>GTR WARP</code> 対応。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#19",
+    "lineno": 105,
+    "col_offset": 35,
+    "end_lineno": 105,
+    "end_col_offset": 92,
+    "ja": "<strong>FM スロット 2 (ピアノ / 鍵盤)</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#20",
+    "lineno": 105,
+    "col_offset": 94,
+    "end_lineno": 105,
+    "end_col_offset": 387,
+    "ja": "専用音色・オクターブ（<code>OCT:1..7</code>）・<code>PNO WARP</code> を備えた独立YM2612 FMスロット。16セル・ストリップ上に黒鍵濃淡を表示し、<code>[DUAL]</code> / <code>[TRIPL]</code> / <code>[ARP]</code> モードで <code>[GTR]</code> と連携。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#21",
+    "lineno": 106,
+    "col_offset": 35,
+    "end_lineno": 106,
+    "end_col_offset": 94,
+    "ja": "<strong>Z80 約37.6 kHz ウェーブテーブル</strong>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#22",
+    "lineno": 106,
+    "col_offset": 96,
+    "end_lineno": 106,
+    "end_col_offset": 373,
+    "ja": "サイクル精度Z80 DACエンジンで1,024バイト4周期波形（<code>WAV 00..16</code> CC0 + 外部 <code>.wav</code> バンク + RAM <code>USR WAV</code> 31スロット）を再生。4種の基準ピッチとラモー1726音律すべてでYM2612/PSGと完全同期。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#23",
+    "lineno": 108,
+    "col_offset": 18,
+    "end_lineno": 108,
+    "end_col_offset": 71,
+    "ja": "2. 全14種の奏法 &amp; アルペジオモード",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#24",
+    "lineno": 110,
+    "col_offset": 18,
+    "end_lineno": 110,
+    "end_col_offset": 35,
+    "ja": "モード表示",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#25",
+    "lineno": 110,
+    "col_offset": 37,
+    "end_lineno": 110,
+    "end_col_offset": 100,
+    "ja": "ボイス構成 &amp; アーティキュレーション動作",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#26",
+    "lineno": 112,
+    "col_offset": 23,
+    "end_lineno": 112,
+    "end_col_offset": 130,
+    "ja": "Ch 1〜3を使う3音ポリフォニックFM和音（<code>[PCM]</code> 時は優先度制御モノ）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#27",
+    "lineno": 113,
+    "col_offset": 23,
+    "end_lineno": 113,
+    "end_col_offset": 121,
+    "ja": "重なったノート間を滑らかにピッチベンド移動する単音ポルタメント。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#28",
+    "lineno": 114,
+    "col_offset": 23,
+    "end_lineno": 114,
+    "end_col_offset": 148,
+    "ja": "リード音＋スケール自動クオンタイズハモリ音（<code>HARM INT</code>）＋サブオクターブ低音。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#29",
+    "lineno": 115,
+    "col_offset": 23,
+    "end_lineno": 115,
+    "end_col_offset": 136,
+    "ja": "<code>[GTR]</code> と <code>[PNO]</code> をデチューン・ステレオユニゾンで同時重ね発音。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#30",
+    "lineno": 116,
+    "col_offset": 24,
+    "end_lineno": 116,
+    "end_col_offset": 152,
+    "ja": "時間差ブルーム：<code>[GTR]</code> が先に鳴り、6フレーム（約100ms）後に <code>[PNO]</code> が追従。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#31",
+    "lineno": 117,
+    "col_offset": 24,
+    "end_lineno": 117,
+    "end_col_offset": 137,
+    "ja": "3音源ユニゾン：<code>[GTR]</code> + <code>[PNO]</code> + Z80 <code>[PCM]</code> 波形を同時発音。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#32",
+    "lineno": 118,
+    "col_offset": 24,
+    "end_lineno": 118,
+    "end_col_offset": 139,
+    "ja": "3段階ブルーム：<code>[GTR]</code> (0f) &rarr; <code>[PNO]</code> (+6f) &rarr; <code>[PCM]</code> (+12f)。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#33",
+    "lineno": 119,
+    "col_offset": 24,
+    "end_lineno": 119,
+    "end_col_offset": 150,
+    "ja": "<code>[GTR]</code> の3音和音を保持しつつ、押さえた鍵盤上で <code>[PNO]</code> をアルペジオ演奏。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#34",
+    "lineno": 120,
+    "col_offset": 24,
+    "end_lineno": 120,
+    "end_col_offset": 141,
+    "ja": "<code>[GTR]</code> + <code>[PNO]</code> をユニゾン重ねした状態で押鍵和音をアルペジオ演奏。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#35",
+    "lineno": 121,
+    "col_offset": 24,
+    "end_lineno": 121,
+    "end_col_offset": 150,
+    "ja": "ステップ毎に <code>[GTR]</code> + <code>[PNO]</code> + <code>[PCM]</code> 全3音源を鳴らす3層アルペジオ。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#36",
+    "lineno": 122,
+    "col_offset": 24,
+    "end_lineno": 122,
+    "end_col_offset": 126,
+    "ja": "3音源ユニゾン＋自動ダイアトニックハモリ音程＋サブベースの重厚構成。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#37",
+    "lineno": 123,
+    "col_offset": 24,
+    "end_lineno": 123,
+    "end_col_offset": 132,
+    "ja": "全3音源でハモリ音程ステップを刻むトリプル・ハーモナイズド・アルペジオ。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#38",
+    "lineno": 124,
+    "col_offset": 23,
+    "end_lineno": 124,
+    "end_col_offset": 135,
+    "ja": "単一スロットのアルペジオ各ステップに現在の <code>HARM INT</code> 音程を自動付加。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#39",
+    "lineno": 125,
+    "col_offset": 22,
+    "end_lineno": 125,
+    "end_col_offset": 163,
+    "ja": "定番単一スロット・アルペジエーター（<code>UP</code>, <code>DOWN</code>, <code>UP-DOWN</code>；速度はPad 2 Start）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#40",
+    "lineno": 127,
+    "col_offset": 18,
+    "end_lineno": 127,
+    "end_col_offset": 65,
+    "ja": "3. SN76489 PSG &amp; ステレオディレイ",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#41",
+    "lineno": 129,
+    "col_offset": 18,
+    "end_lineno": 129,
+    "end_col_offset": 32,
+    "ja": "制御項目",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#42",
+    "lineno": 129,
+    "col_offset": 34,
+    "end_lineno": 129,
+    "end_col_offset": 73,
+    "ja": "モード &amp; 音響エフェクト",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#43",
+    "lineno": 131,
+    "col_offset": 13,
+    "end_lineno": 131,
+    "end_col_offset": 112,
+    "ja": "<strong>PSG ハーモニー</strong><br/><span class='sub-ctrl'>Mode + Pad 2 &larr;/&rarr;</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#44",
+    "lineno": 131,
+    "col_offset": 114,
+    "end_lineno": 131,
+    "end_col_offset": 390,
+    "ja": "11種の矩形波倍音/サブ層：<code>OFF</code>, <code>-10</code>, <code>-20</code>, <code>DUO (-10/-20)</code>, <code>5TH (+7)</code>, <code>SUB+5TH</code>, <code>3RD:MDN</code>, <code>MDN+SUB</code>, <code>6TH:PRS</code>, <code>OCT:PRS</code>, <code>YNG:3+0</code>。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#45",
+    "lineno": 132,
+    "col_offset": 13,
+    "end_lineno": 132,
+    "end_col_offset": 117,
+    "ja": "<strong>ステレオディレイ</strong><br/><span class='sub-ctrl'>Mode + Pad 2 &uarr;/&darr;</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#46",
+    "lineno": 132,
+    "col_offset": 119,
+    "end_lineno": 132,
+    "end_col_offset": 382,
+    "ja": "YM2612 Ch 4（左定位 <code>$80</code>）&amp; Ch 5（右定位 <code>$40</code>）で4モード動作：<code>DLY:OFF</code>, <code>DLY:CHOR</code>（ステレオダブラー）, <code>DLY:SLAP</code>（115/230 ms）, <code>DLY:LONG</code>（215/430 ms）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#47",
+    "lineno": 134,
+    "col_offset": 18,
+    "end_lineno": 134,
+    "end_col_offset": 66,
+    "ja": "4. 808ドラムグルーヴ &amp; 転調教本",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#48",
+    "lineno": 136,
+    "col_offset": 18,
+    "end_lineno": 136,
+    "end_col_offset": 26,
+    "ja": "機能",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#49",
+    "lineno": 136,
+    "col_offset": 28,
+    "end_lineno": 136,
+    "end_col_offset": 73,
+    "ja": "ライブ伴奏 &amp; 転調シーケンス",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#50",
+    "lineno": 138,
+    "col_offset": 13,
+    "end_lineno": 138,
+    "end_col_offset": 111,
+    "ja": "<strong>6種のZ80 808グルーヴ</strong><br/><span class='sub-ctrl'>Pad 2 Mode (Num +)</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#51",
+    "lineno": 138,
+    "col_offset": 113,
+    "end_lineno": 138,
+    "end_col_offset": 472,
+    "ja": "<code>[OFF]</code>, <code>[ROC]</code>（ロック4/4）, <code>[DOM]</code>（ドゥーム重低音）, <code>[FNK]</code>（サイバーファンク）, <code>[GLP]</code>（メイデンギャロップ）, <code>[PNK]</code>（ペインキラー）, <code>[HMR]</code>（ハンマー&amp;アンビル）を循環。0.5秒長押しで <code>[OFF]</code>。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#52",
+    "lineno": 139,
+    "col_offset": 13,
+    "end_lineno": 139,
+    "end_col_offset": 125,
+    "ja": "<strong>80項目プレイブック</strong><br/><span class='sub-ctrl'>Pad 1 方向キー &uarr;/&darr;</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#53",
+    "lineno": 139,
+    "col_offset": 127,
+    "end_lineno": 139,
+    "end_col_offset": 354,
+    "ja": "20種の多段階作曲家向け転調レシピ（<code>PB 01..20</code>）＋60種のスケール遷移チェーン（<code>TR 21..80</code>）へ移行。<code>&larr;/&rarr;</code> で段階とピボット和音を進行。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#54",
+    "lineno": 141,
+    "col_offset": 18,
+    "end_lineno": 141,
+    "end_col_offset": 75,
+    "ja": "5. 音律 (テンペラメント) &amp; 基準ピッチ",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#55",
+    "lineno": 143,
+    "col_offset": 18,
+    "end_lineno": 143,
+    "end_col_offset": 44,
+    "ja": "チューニング制御",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#56",
+    "lineno": 143,
+    "col_offset": 46,
+    "end_lineno": 143,
+    "end_col_offset": 103,
+    "ja": "音高 &amp; 歴史的調律キャリブレーション",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#57",
+    "lineno": 145,
+    "col_offset": 13,
+    "end_lineno": 145,
+    "end_col_offset": 108,
+    "ja": "<strong>ラモー1726 vs 12平均律</strong><br/><span class='sub-ctrl'>Page 1 #12-13</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#58",
+    "lineno": 145,
+    "col_offset": 110,
+    "end_lineno": 145,
+    "end_col_offset": 307,
+    "ja": "YM2612 F-Number、SN76489分周比、Z80 DAC位相ステップを、ジャン＝フィリップ・ラモーの1726年古典音律（純正5/4長3度）または標準12平均律へ一括同期。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#59",
+    "lineno": 146,
+    "col_offset": 13,
+    "end_lineno": 146,
+    "end_col_offset": 110,
+    "ja": "<strong>4種の基準ピッチ</strong><br/><span class='sub-ctrl'>Pad 2 Start (Num Ent)</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_main_hud_ja.py#60",
+    "lineno": 146,
+    "col_offset": 112,
+    "end_lineno": 146,
+    "end_col_offset": 398,
+    "ja": "全3音源チップを瞬時に再調律：<code>440HZ</code>（ISO標準）、<code>432HZ</code>（ヴェルディ/自然音律）、<code>444HZ</code>（ブライトオーケストラ）、<code>415HZ</code>（バロックピッチ；ラモー時は <code>R415HZ</code> 表示）。",
+    "trans": ""
+  }
+]

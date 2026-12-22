@@ -1,0 +1,623 @@
+[
+  {
+    "id": "build_rom_quickstart_ja.py#0",
+    "lineno": 100,
+    "col_offset": 17,
+    "end_lineno": 100,
+    "end_col_offset": 94,
+    "ja": "12音トーラス &amp; M68K シンセ・ワークステーション (v429)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#1",
+    "lineno": 101,
+    "col_offset": 15,
+    "end_lineno": 101,
+    "end_col_offset": 165,
+    "ja": "セガ・メガドライブ ROM マニュアル &bull; デュアル6ボタンコントローラー &amp; エミュレータ クイックスタート",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#2",
+    "lineno": 103,
+    "col_offset": 12,
+    "end_lineno": 107,
+    "end_col_offset": 146,
+    "ja": "<strong>カラー凡例（コントローラー列）:</strong> <span class=\"sw-p1\">コントローラー1</span> &nbsp; <span class=\"sw-cb\">両コントローラー同時操作</span> &nbsp; <span class=\"sw-p2\">コントローラー2</span> &nbsp; <em>（Port 1+2、セガ・チームプレイヤー、または単一キーボードの2パッド割当で操作します。）</em>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#3",
+    "lineno": 109,
+    "col_offset": 19,
+    "end_lineno": 109,
+    "end_col_offset": 39,
+    "ja": "操作 / コンボ",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#4",
+    "lineno": 110,
+    "col_offset": 18,
+    "end_lineno": 110,
+    "end_col_offset": 44,
+    "ja": "メガドライブ実機",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#5",
+    "lineno": 112,
+    "col_offset": 17,
+    "end_lineno": 112,
+    "end_col_offset": 50,
+    "ja": "HUD表示名 &amp; 機能説明",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#6",
+    "lineno": 113,
+    "col_offset": 22,
+    "end_lineno": 113,
+    "end_col_offset": 123,
+    "ja": "1. デュアル6ボタン メガドライブ コントローラー配置（両手演奏マップ）",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#7",
+    "lineno": 114,
+    "col_offset": 20,
+    "end_lineno": 114,
+    "end_col_offset": 63,
+    "ja": "コントローラー 1 (PORT 1 / TAP 1A)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#8",
+    "lineno": 115,
+    "col_offset": 20,
+    "end_lineno": 115,
+    "end_col_offset": 63,
+    "ja": "コントローラー 2 (PORT 2 / TAP 1B)",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#9",
+    "lineno": 116,
+    "col_offset": 19,
+    "end_lineno": 116,
+    "end_col_offset": 60,
+    "ja": "方向キー: スケール &amp; 連鎖",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#10",
+    "lineno": 117,
+    "col_offset": 20,
+    "end_lineno": 117,
+    "end_col_offset": 53,
+    "ja": "START: スケール自動演奏",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#11",
+    "lineno": 118,
+    "col_offset": 21,
+    "end_lineno": 118,
+    "end_col_offset": 47,
+    "ja": "MODE+START: メニュー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#12",
+    "lineno": 119,
+    "col_offset": 18,
+    "end_lineno": 119,
+    "end_col_offset": 56,
+    "ja": "X/Y/Z: 第1,2,3音 | MODE: ワウLFO",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#13",
+    "lineno": 120,
+    "col_offset": 18,
+    "end_lineno": 120,
+    "end_col_offset": 81,
+    "ja": "A:スロット | B:主音/ベンド+ | C:ベンド-/ネック",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#14",
+    "lineno": 121,
+    "col_offset": 19,
+    "end_lineno": 121,
+    "end_col_offset": 101,
+    "ja": "*Page 1 [P1 A/B/C: 3 NOTES (-3)] 設定時、A/B/Cは度数 -3, -2, -1 を発音",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#15",
+    "lineno": 122,
+    "col_offset": 19,
+    "end_lineno": 122,
+    "end_col_offset": 89,
+    "ja": "方向キー: &#8593;&#8595; オクターブ | &#8592;&#8594; 奏法",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#16",
+    "lineno": 123,
+    "col_offset": 20,
+    "end_lineno": 123,
+    "end_col_offset": 47,
+    "ja": "START: 基準周波数 Hz",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#17",
+    "lineno": 124,
+    "col_offset": 19,
+    "end_lineno": 124,
+    "end_col_offset": 52,
+    "ja": "MODE: 808 ドラムパターン",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#18",
+    "lineno": 125,
+    "col_offset": 18,
+    "end_lineno": 125,
+    "end_col_offset": 59,
+    "ja": "X/Y/Z: 第7,8,9音 | A/B/C: 第4,5,6音",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#19",
+    "lineno": 126,
+    "col_offset": 20,
+    "end_lineno": 126,
+    "end_col_offset": 68,
+    "ja": "Pad 1 MODE + Pad 2 方向 = PSG / ディレイ",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#20",
+    "lineno": 127,
+    "col_offset": 19,
+    "end_lineno": 127,
+    "end_col_offset": 121,
+    "ja": "Port 1+2、チームプレイヤー、またはPCキーボード割当で両パッドを使用可能",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#21",
+    "lineno": 128,
+    "col_offset": 22,
+    "end_lineno": 128,
+    "end_col_offset": 119,
+    "ja": "2. 104キー PCキーボード配置マップ（BLASTEM &amp; KEGA FUSION 標準バインド）",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#22",
+    "lineno": 129,
+    "col_offset": 19,
+    "end_lineno": 129,
+    "end_col_offset": 44,
+    "ja": "メニュー: F + Enter",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#23",
+    "lineno": 130,
+    "col_offset": 20,
+    "end_lineno": 130,
+    "end_col_offset": 55,
+    "ja": "コンボ: F + テンキー方向",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#24",
+    "lineno": 132,
+    "col_offset": 19,
+    "end_lineno": 132,
+    "end_col_offset": 90,
+    "ja": "<strong>&#8592; / &#8594;</strong> <span class='dir'>左 / 右</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#25",
+    "lineno": 132,
+    "col_offset": 92,
+    "end_lineno": 132,
+    "end_col_offset": 129,
+    "ja": "<strong>Pad 1</strong> 方向キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#26",
+    "lineno": 132,
+    "col_offset": 131,
+    "end_lineno": 132,
+    "end_col_offset": 205,
+    "ja": "<strong>&#8592; / &#8594;</strong> <span class='dir'>矢印キー</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#27",
+    "lineno": 132,
+    "col_offset": 207,
+    "end_lineno": 132,
+    "end_col_offset": 345,
+    "ja": "<code>01/60</code> / <code>PB</code> / <code>TR</code>: 60種のスケール（またはプレイブック段階）を前後へ切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#28",
+    "lineno": 133,
+    "col_offset": 19,
+    "end_lineno": 133,
+    "end_col_offset": 90,
+    "ja": "<strong>&#8593; / &#8595;</strong> <span class='dir'>上 / 下</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#29",
+    "lineno": 133,
+    "col_offset": 92,
+    "end_lineno": 133,
+    "end_col_offset": 129,
+    "ja": "<strong>Pad 1</strong> 方向キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#30",
+    "lineno": 133,
+    "col_offset": 131,
+    "end_lineno": 133,
+    "end_col_offset": 205,
+    "ja": "<strong>&#8593; / &#8595;</strong> <span class='dir'>矢印キー</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#31",
+    "lineno": 133,
+    "col_offset": 207,
+    "end_lineno": 133,
+    "end_col_offset": 346,
+    "ja": "<code>&#177;7 SCALES</code> / <code>PLAYBOOK</code>: &#177;7スケール跳躍、および80項目の転調プレイブックへ移行。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#32",
+    "lineno": 134,
+    "col_offset": 19,
+    "end_lineno": 134,
+    "end_col_offset": 74,
+    "ja": "<strong>A</strong> <span class='dir'>短押し</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#33",
+    "lineno": 134,
+    "col_offset": 126,
+    "end_lineno": 134,
+    "end_col_offset": 262,
+    "ja": "<code>[GTR]</code> <code>[PNO]</code> <code>[PCM]</code> <code>[ALB]</code>: アクティブな音源スロットを順番に切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#34",
+    "lineno": 135,
+    "col_offset": 19,
+    "end_lineno": 135,
+    "end_col_offset": 99,
+    "ja": "<strong>A + &#8592;/&#8594;</strong> <span class='dir'>A保持 + 左右</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#35",
+    "lineno": 135,
+    "col_offset": 101,
+    "end_lineno": 135,
+    "end_col_offset": 142,
+    "ja": "<strong>Pad 1</strong> A + 方向キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#36",
+    "lineno": 135,
+    "col_offset": 184,
+    "end_lineno": 135,
+    "end_col_offset": 314,
+    "ja": "<code>INST</code> / <code>WAV</code> &#177;1: FM音色パッチまたはZ80 PCMウェーブテーブルを&#177;1ずつ変更。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#37",
+    "lineno": 136,
+    "col_offset": 19,
+    "end_lineno": 136,
+    "end_col_offset": 99,
+    "ja": "<strong>A + &#8593;/&#8595;</strong> <span class='dir'>A保持 + 上下</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#38",
+    "lineno": 136,
+    "col_offset": 101,
+    "end_lineno": 136,
+    "end_col_offset": 142,
+    "ja": "<strong>Pad 1</strong> A + 方向キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#39",
+    "lineno": 136,
+    "col_offset": 184,
+    "end_lineno": 136,
+    "end_col_offset": 322,
+    "ja": "<code>INST</code> / <code>WAV</code> &#177;10: FM音色パッチまたはZ80 PCMウェーブテーブルを&#177;10ずつ跳躍変更。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#40",
+    "lineno": 137,
+    "col_offset": 19,
+    "end_lineno": 137,
+    "end_col_offset": 83,
+    "ja": "<strong>B</strong> <span class='dir'>待機時短押し</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#41",
+    "lineno": 137,
+    "col_offset": 135,
+    "end_lineno": 137,
+    "end_col_offset": 272,
+    "ja": "<code>[C]..[B]</code>: 主音（ルートキー）を進行（6音サークルまたは <code>ROOT STEP</code> による +1/+7/+5）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#42",
+    "lineno": 138,
+    "col_offset": 19,
+    "end_lineno": 138,
+    "end_col_offset": 87,
+    "ja": "<strong>B / C</strong> <span class='dir'>発音中長押し</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#43",
+    "lineno": 138,
+    "col_offset": 147,
+    "end_lineno": 138,
+    "end_col_offset": 304,
+    "ja": "<code>PITCH BEND</code>: 滑らかなピッチベンド（<strong>B</strong>で+3半音上昇、<strong>C</strong>で&#8722;6半音ダイブダウン）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#44",
+    "lineno": 139,
+    "col_offset": 19,
+    "end_lineno": 139,
+    "end_col_offset": 89,
+    "ja": "<strong>C</strong> <span class='dir'>アトラス時短押し</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#45",
+    "lineno": 139,
+    "col_offset": 141,
+    "end_lineno": 139,
+    "end_col_offset": 291,
+    "ja": "<code>6-STR</code> / <code>8-STR</code> / <code>5-BASS</code> / <code>4-BASS</code>: ギターアトラス画面で指板ネック配列を切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#46",
+    "lineno": 140,
+    "col_offset": 115,
+    "end_lineno": 140,
+    "end_col_offset": 305,
+    "ja": "<code>DEGREES 1, 2, 3</code>: スケール第1・第2・第3音を発音。<em>（<code>P1 A/B/C: 3 NOTES (-3)</code> 有効時はA/B/Cが &#8722;3, &#8722;2, &#8722;1 を発音。）</em>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#47",
+    "lineno": 141,
+    "col_offset": 103,
+    "end_lineno": 141,
+    "end_col_offset": 217,
+    "ja": "<code>ST:PLAY</code>: 現在のスケールでPage 3スケールラン・シーケンサーの再生／停止。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#48",
+    "lineno": 142,
+    "col_offset": 19,
+    "end_lineno": 142,
+    "end_col_offset": 77,
+    "ja": "<strong>MODE</strong> <span class='dir'>長押し</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#49",
+    "lineno": 142,
+    "col_offset": 132,
+    "end_lineno": 142,
+    "end_col_offset": 278,
+    "ja": "<code>WHAMMY LFO</code>: ハードウェアLFOビブラートを有効化（+ <strong>&#8593;/&#8595;</strong> でワーミー音程変化）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#50",
+    "lineno": 143,
+    "col_offset": 121,
+    "end_lineno": 143,
+    "end_col_offset": 252,
+    "ja": "<code>SETTINGS OVERLAY</code>: 4ページ構成の設定メニュー（<code>PAGE 1</code>&#8211;<code>INST</code>）を開閉。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#51",
+    "lineno": 144,
+    "col_offset": 19,
+    "end_lineno": 144,
+    "end_col_offset": 95,
+    "ja": "<strong>MODE + &#8592;/&#8594;</strong> <span class='dir'>コンボ</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#52",
+    "lineno": 144,
+    "col_offset": 97,
+    "end_lineno": 144,
+    "end_col_offset": 158,
+    "ja": "<strong>Pad 1</strong> Mode + <strong>Pad 2</strong> 左右",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#53",
+    "lineno": 144,
+    "col_offset": 194,
+    "end_lineno": 144,
+    "end_col_offset": 315,
+    "ja": "<code>PSG:OFF..YNG:3+O</code>: SN76489 PSGのサブオクターブ・5度・3度・6度レイヤー全11種を切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#54",
+    "lineno": 145,
+    "col_offset": 19,
+    "end_lineno": 145,
+    "end_col_offset": 95,
+    "ja": "<strong>MODE + &#8593;/&#8595;</strong> <span class='dir'>コンボ</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#55",
+    "lineno": 145,
+    "col_offset": 97,
+    "end_lineno": 145,
+    "end_col_offset": 158,
+    "ja": "<strong>Pad 1</strong> Mode + <strong>Pad 2</strong> 上下",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#56",
+    "lineno": 145,
+    "col_offset": 194,
+    "end_lineno": 145,
+    "end_col_offset": 308,
+    "ja": "<code>DLY:OFF/CHOR/SLAP/LONG</code>: ステレオ・ピンポンディレイとコーラスモードを切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#57",
+    "lineno": 146,
+    "col_offset": 19,
+    "end_lineno": 146,
+    "end_col_offset": 90,
+    "ja": "<strong>&#8593; / &#8595;</strong> <span class='dir'>上 / 下</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#58",
+    "lineno": 146,
+    "col_offset": 92,
+    "end_lineno": 146,
+    "end_col_offset": 129,
+    "ja": "<strong>Pad 2</strong> 方向キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#59",
+    "lineno": 146,
+    "col_offset": 131,
+    "end_lineno": 146,
+    "end_col_offset": 236,
+    "ja": "<strong>Num /</strong> <span class='dir'>上</span> <strong>Num 8</strong> <span class='dir'>下</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#60",
+    "lineno": 146,
+    "col_offset": 238,
+    "end_lineno": 146,
+    "end_col_offset": 345,
+    "ja": "<code>OCT:1..OCT:7</code>: アクティブな音源スロットのオクターブを上下にシフト。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#61",
+    "lineno": 147,
+    "col_offset": 19,
+    "end_lineno": 147,
+    "end_col_offset": 90,
+    "ja": "<strong>&#8592; / &#8594;</strong> <span class='dir'>左 / 右</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#62",
+    "lineno": 147,
+    "col_offset": 92,
+    "end_lineno": 147,
+    "end_col_offset": 129,
+    "ja": "<strong>Pad 2</strong> 方向キー",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#63",
+    "lineno": 147,
+    "col_offset": 131,
+    "end_lineno": 147,
+    "end_col_offset": 236,
+    "ja": "<strong>Num 7</strong> <span class='dir'>左</span> <strong>Num 9</strong> <span class='dir'>右</span>",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#64",
+    "lineno": 147,
+    "col_offset": 238,
+    "end_lineno": 147,
+    "end_col_offset": 360,
+    "ja": "<code>[POLY]..[ARP]</code>: 全14種類のアーティキュレーション＆アルペジエーター奏法を切替。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#65",
+    "lineno": 148,
+    "col_offset": 119,
+    "end_lineno": 148,
+    "end_col_offset": 214,
+    "ja": "<code>DEGREES 4, 5, 6</code>: ライブ演奏でスケール第4・第5・第6音を発音。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#66",
+    "lineno": 149,
+    "col_offset": 119,
+    "end_lineno": 149,
+    "end_col_offset": 214,
+    "ja": "<code>DEGREES 7, 8, 9</code>: ライブ演奏でスケール第7・第8・第9音を発音。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#67",
+    "lineno": 150,
+    "col_offset": 107,
+    "end_lineno": 150,
+    "end_col_offset": 243,
+    "ja": "<code>440HZ/432HZ/444HZ/415HZ</code>: マスター基準ピッチを切替（アルペジオモード時はアルペジオ速度）。",
+    "trans": ""
+  },
+  {
+    "id": "build_rom_quickstart_ja.py#68",
+    "lineno": 151,
+    "col_offset": 101,
+    "end_lineno": 151,
+    "end_col_offset": 229,
+    "ja": "<code>[OFF] [ROC]..[HMR]</code>: 6種類のZ80 808ドラムグルーヴを切替（0.5秒長押しで <code>[OFF]</code>）。",
+    "trans": ""
+  }
+]

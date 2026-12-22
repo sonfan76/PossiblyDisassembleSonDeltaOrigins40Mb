@@ -1,0 +1,263 @@
+[
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#0",
+    "lineno": 168,
+    "col_offset": 12,
+    "end_lineno": 185,
+    "end_col_offset": 25,
+    "ja": "<div class=\"pb\"></div><h2>5. 低予算パーツ購入リストと安価な入手先</h2><p style=\"margin:0 0 4px 0;\">カスタムPCBや$170以上のGenMDMカートリッジ（どちらにせよ非互換プロトコルを使用）は<strong>不要</strong>です。マイコンボードと延長ケーブルをネットで注文すれば、総額$22以下で製作できます：</p><table><thead><tr><th style=\"width:9%;\">構成</th><th style=\"width:28%;\">部品名・仕様</th><th style=\"width:10%;\">価格</th><th style=\"width:23%;\">安価な購入先</th><th style=\"width:30%;\">購入時の注意点と落とし穴</th></tr></thead><tbody>",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#1",
+    "lineno": 168,
+    "col_offset": 12,
+    "end_lineno": 185,
+    "end_col_offset": 25,
+    "ja": "</div><h2>6. ファームウェア版数：旧v0/v1スケッチ vs. 改良版v2/v3</h2><div class=\"warn-box\"><strong>旧v0/v1スケッチを見つけた場合の重要な注意：</strong><br/>初期プロトタイプ版は<code>D0..D3</code>をピン<code>2, 3, 4, 5</code>、<code>TR</code>をピン<code>8</code>に配線し、4回の個別<code>digitalWrite()</code>呼び出しを使用していました。<strong>v2/v3を使うためにSega Genesis 68000 ROM側を変更する必要はありません</strong>が、マイコン側を<strong>v2/v3</strong>に更新することで3つの重大なハードウェア問題が解消されます：<ol><li><strong>1サイクルポート書込 vs. 低速<code>digitalWrite()</code>：</strong> <code>ReadPort2AutoMIDI</code>では、Genesis 68000が<code>TH</code>をLOWに落としてからわずか<strong>約1.5マイクロ秒</strong>（<code>nop; nop</code>）後に下位ニブルを読み取ります。16 MHz Arduinoで<code>digitalWrite()</code>を4回呼ぶと約20 &mu;sかかり、実機で音抜けや音程ズレが発生します。v2/v3では<code>D0..D3</code>を単一ハードウェアレジスタ（Pro Microは<code>PORTF</code>、Nanoは<code>PORTD</code>、Picoは<code>SIO</code>）に集約し、4ビット全てを<strong>1 CPUサイクル（62.5 ns）</strong>で同時更新します。</li><li><strong>割り込み安全な下位ニブル窓：</strong> v2/v3は<code>TH</code>下位ニブルハンドシェイクを<code>noInterrupts()</code>で囲み、USBやUART割り込みによるバイト途中の遅延を防ぎます。</li><li><strong>ランニングステータス統合機（v3 Combo）：</strong> 5-Pin DINとUSB MIDIを同時統合する際、DINの圧縮「ランニングステータス」がUSBパケットと衝突する場合があります。<code>genesis_midi_pico_combo_v3.ino</code>はDINランニングステータスを128バイトFIFO内で完結型2/3バイトパケットに展開します。</li></ol></div>",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#2",
+    "lineno": 211,
+    "col_offset": 12,
+    "end_lineno": 217,
+    "end_col_offset": 19,
+    "ja": "<h2>7. 組み立てとGenesis設定ステップバイステップチェックリスト</h2><ol><li><strong>先にファームウェアを書き込む（配線前）：</strong> Arduino IDEで<code>genesis_midi_din_promicro_v2.ino</code>（Option A）または<code>genesis_midi_pico_combo_v3.ino</code>（Option B）を書き込みます。Raspberry Pi Picoでは<strong>CPU Speed: 120 MHz</strong>と<strong>USB Stack: Adafruit TinyUSB Host (native)</strong>を選択してください。</li><li><strong>切断した延長ケーブルの導通確認：</strong> Sega Genesis延長ケーブルのオス側プラグを切り落とし、テスターの導通モードでメスDE-9の1～9番ピンと各配線色の対応を確認します。</li><li><strong>配線と電源安全確認：</strong> 1ページ目の図に従い6N138フォトカプラ、抵抗、DE-9ケーブルを接続します。<strong>マイコンがPCのUSBポートに接続されている間は、Genesis Pin 5 (+5V)を絶対に接続しないでください</strong>（Pico VBUSに1N5817ダイオードを入れる場合を除く）。</li><li><strong>12-Tone Torus ROMの設定：</strong> アダプタを<strong>Controller Port 2</strong>に挿入します（パッドやTeam Playerマルチタップは<strong>Port 1</strong>に接続）。<strong>Mode + Start</strong> &rarr; <strong>PAGE 2</strong>で<strong>PORT 2 MODE</strong>を<code>MIDI LOCKED</code>、<strong>MIDI MODE</strong>を<code>5-VOICE POLY</code>（または<code>SYNTH (14)</code>）、<strong>MIDI CHAN</strong>を<code>ALL (OMNI)</code>に設定します。</li></ol>",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#3",
+    "lineno": 267,
+    "col_offset": 12,
+    "end_lineno": 282,
+    "end_col_offset": 417,
+    "ja": "<div class=\"pb\"></div><h2>8. マルチコントローラー＆デュアルGenesis 11ボイス同時発音セットアップ</h2><p style=\"margin:0 0 5px 0;\">12-Tone Torus ROMは、Port 1にSega Team Playerマルチタップを接続して2台の6ボタンコントローラーを活かしたまま、2台のSega Genesis実機を連結して<strong>最大11音同時FM発音</strong>に対応します：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#4",
+    "lineno": 267,
+    "col_offset": 12,
+    "end_lineno": 282,
+    "end_col_offset": 417,
+    "ja": "</div><h2>9. 設定ページ3構成（マルチタップ＆デュアルGenesisリンク）</h2><table><thead><tr><th style=\"width:22%;\">設定 (PAGE 3)</th><th style=\"width:24%;\">推奨値</th><th style=\"width:54%;\">動作内容</th></tr></thead><tbody><tr><td><strong>PORT 1 MODE</strong></td><td><code>AUTO (TAP)</code> または <code>TEAM PLAYER</code></td><td>Port 1のSega Team Playerを自動検出し、<strong>Sub-Port 1A &rarr; Pad 1</strong>、<strong>Sub-Port 1B &rarr; Pad 2</strong>に割り当ててPort 2を完全に開放します。</td></tr><tr><td><strong>LINK ROLE (Master)</strong></td><td><code>MASTER (TX)</code> または <code>MASTER UNISON</code></td><td><strong>MASTER (TX)：</strong> 1～5音目を自機で鳴らし、6～11音目をGenesis 2へ送信します（11音ポリフォニー）。<br/><strong>MASTER UNISON：</strong> 全ノートを両機に同時出力して厚みのある重ね音を作ります。</td></tr><tr><td><strong>LINK ROLE (Slave)</strong></td><td><code>SLAVE (RX)</code></td><td><strong>Genesis 2側</strong>で設定します。Genesis 2を自動的に<code>5-VOICE POLY</code>拡張モードに切り替え、Port 2 Pin 2を4800 baudで待機します。</td></tr><tr><td><strong>LINK SOURCE</strong></td><td><code>MIDI ONLY</code> または <code>ALL(MIDI+PAD)</code></td><td>外部MIDIノートのみをGenesis 2へ流すか、MIDIとコントローラー操作の両方を同時に流すかを選択します。</td></tr><tr><td><strong>EXP PORT LINK</strong></td><td><code>OFF (DEFAULT)</code></td><td>Port 2 DE-9ケーブル使用時は<code>OFF</code>のままにします。28ピン側面拡張ポートブリッジを自作する場合のみ<code>LATCH $400000</code>または<code>BUS HOLD (YM)</code>に変更します。</td></tr></tbody></table><div class=\"box\"><strong>クロスケーブル警告（本体間でPin 5を絶対に接続しないでください！）：</strong><br/>Genesis 1とGenesis 2をPort 2クロスケーブル（上図A）で直接接続する場合、<strong>接続するのは3本のみです：</strong> <code>Pin 1 &harr; Pin 2 [ORG]</code>、<code>Pin 2 &harr; Pin 1 [YEL]</code>、<code>Pin 8 (GND) &harr; Pin 8 (GND) [BLK]</code>。電源が入った2台のSega Genesis間で<code>Pin 5 (+5V RED)</code>を絶対に接続しないでください。</div>",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#5",
+    "lineno": 305,
+    "col_offset": 5,
+    "end_lineno": 305,
+    "end_col_offset": 126,
+    "ja": "必ず5V / 16MHz版を選ぶこと（3.3V / 8MHzは不可）。5Vネイティブのため分圧抵抗が不要です。",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#6",
+    "lineno": 307,
+    "col_offset": 5,
+    "end_lineno": 307,
+    "end_col_offset": 131,
+    "ja": "ピンヘッダ実装済みのPico Hが便利。PCなしでUSB MIDIキーボードやギターを直接接続できます。",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#7",
+    "lineno": 308,
+    "col_offset": 69,
+    "end_lineno": 308,
+    "end_col_offset": 118,
+    "ja": "Amazon, eBay, AliExpress, レトロショップ",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#8",
+    "lineno": 309,
+    "col_offset": 5,
+    "end_lineno": 309,
+    "end_col_offset": 133,
+    "ja": "オス側プラグを切断して被覆を剥く。PC用金属シェルDB9はGenesis端子に入らないため使用不可。",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#9",
+    "lineno": 311,
+    "col_offset": 5,
+    "end_lineno": 311,
+    "end_col_offset": 120,
+    "ja": "必ず先に8ピンICソケットをはんだ付けし、後から6N138を挿入して熱破損を防ぎます。",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#10",
+    "lineno": 313,
+    "col_offset": 5,
+    "end_lineno": 313,
+    "end_col_offset": 116,
+    "ja": "または安価な5-pin MIDIケーブルを半分に切り、Pin 4とPin 5を直接配線してもOKです。",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#11",
+    "lineno": 314,
+    "col_offset": 73,
+    "end_lineno": 314,
+    "end_col_offset": 124,
+    "ja": "Tayda ($0.02/ea) または Amazon 抵抗セット",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#12",
+    "lineno": 315,
+    "col_offset": 5,
+    "end_lineno": 315,
+    "end_col_offset": 109,
+    "ja": "220Ωと4.7kΩはMIDI IN用。Pico GP7で5Vを3.2Vに降圧するため1.8kΩ+3.3kΩが必須です。",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#13",
+    "lineno": 317,
+    "col_offset": 5,
+    "end_lineno": 317,
+    "end_col_offset": 114,
+    "ja": "1N4148の帯は6N138 Pin 2側。1N5817の帯はPico VBUS (Pin 40)側に向けてUSB逆流を防ぎます。",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#14",
+    "lineno": 319,
+    "col_offset": 5,
+    "end_lineno": 319,
+    "end_col_offset": 133,
+    "ja": "まずブレッドボードで動作確認し、その後ユニバーサル基板＋熱収縮チューブで仕上げます。",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#15",
+    "lineno": 362,
+    "col_offset": 12,
+    "end_lineno": 369,
+    "end_col_offset": 65,
+    "ja": "<div class=\"hdr\"><h1>12-TONE TORUS SEGA GENESIS ハードウェアMIDI自作ガイド</h1><p>低予算DIY Port 2アダプタ設計図 • 色分け配線図 • 低予算パーツリスト（総額$12～$22）</p></div><div class=\"box\"><strong>どちらの構成を選ぶべきか？</strong><br/>• <span class=\"badge-a\">OPTION A ($12-$16)</span> <strong>5V Arduino Pro Micro (5-Pin DIN MIDI)：</strong> 最も簡単な5Vネイティブ構成（分圧抵抗ゼロ）。PCなしで5-pin MIDIキーボード、ギターシンセペダル、USB-MIDI I/Fに直接接続できます。<br/>• <span class=\"badge-b\">OPTION B ($15-$22)</span> <strong>Raspberry Pi Pico (USB専用 $12 または USB+DIN両用 $18)：</strong> OTGアダプタ経由で<strong>USB MIDIキーボードやギター</strong>をPicoに直接接続できます（PC不要！）。USB MIDIのみ使う場合は<strong>6N138フォトカプラとDIN端子を完全に省略</strong>し、Picoと抵抗2本、ダイオード1本だけで完成します！</div><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#16",
+    "lineno": 411,
+    "col_offset": 12,
+    "end_lineno": 415,
+    "end_col_offset": 61,
+    "ja": "<div class=\"pb\"></div><h2>10. Raspberry Pi Pico 完全配線図（USB専用構成 ＆ USB+DIN両用構成）</h2><p style=\"margin:0 0 5px 0;\">USB MIDIキーボードやギターのみを使う場合は<strong>図10A</strong>（6N138フォトカプラ完全省略）、USB Hostと5-Pin DIN MIDIを同時統合する場合は<strong>図10B</strong>を選択してください：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#17",
+    "lineno": 464,
+    "col_offset": 12,
+    "end_lineno": 468,
+    "end_col_offset": 58,
+    "ja": "<div class=\"pb\"></div><h2>11. Arduino Nano / Uno ＆ PJRC Teensy 2.0 完全配線図</h2><p style=\"margin:0 0 5px 0;\">どちらのボードも<strong>5VネイティブTTL</strong>で動作し（分圧抵抗不要）、1サイクルポート書込（Nano/Unoは<code>PORTD</code>、Teensy 2.0は<code>PORTB</code>）を使用します：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#18",
+    "lineno": 656,
+    "col_offset": 12,
+    "end_lineno": 660,
+    "end_col_offset": 69,
+    "ja": "<div class=\"pb\"></div><h2>12. Teensy 4.0 / 4.1 Combo ＆ デュアルGenesisスマートハブ配線図</h2><p style=\"margin:0 0 5px 0;\"><strong>図12A</strong>は600 MHz Teensy 4.0/4.1 USB Host + 5-Pin DIN Combo構成、<strong>図12B</strong>は1チップのデュアルGenesisスマートハブ構成を示します：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#19",
+    "lineno": 710,
+    "col_offset": 12,
+    "end_lineno": 714,
+    "end_col_offset": 59,
+    "ja": "<div class=\"pb\"></div><h2>13. Pro Micro USB-Device ＆ 標準サイズArduino Leonardo配線図</h2><p style=\"margin:0 0 5px 0;\"><strong>図13A</strong>は小型Pro MicroをPC/Pi用USB MIDIインターフェースとして使う構成（フォトカプラ不要）、<strong>図13B</strong>は標準サイズLeonardoのピンヘッダ（<code>Pins 8..12</code>）を使う構成です：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#20",
+    "lineno": 763,
+    "col_offset": 12,
+    "end_lineno": 767,
+    "end_col_offset": 62,
+    "ja": "<div class=\"pb\"></div><h2>14. Pi Pico USB-Device/DIN ＆ Teensy 4.x USB-Host専用配線図</h2><p style=\"margin:0 0 5px 0;\"><strong>図14A</strong>はPi PicoをPC/Pi用USB MIDIインターフェース＋DIN INとして動作させる構成、<strong>図14B</strong>は最小構成のUSB-Host専用Teensy 4.xビルドです：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#21",
+    "lineno": 808,
+    "col_offset": 12,
+    "end_lineno": 817,
+    "end_col_offset": 63,
+    "ja": "<div class=\"pb\"></div><h2>15. 付録：初期 v0 / v1 プロトタイプ配線図（旧仕様リファレンス専用）</h2><div class=\"warn-box\"><strong>初期 v0 / v1 スケッチより v2 / v3 ファームウェアが強く推奨される理由：</strong><br/>初期プロトタイプ版（<code>genesis_din_midi_bridge.ino</code> または <code>genesis_midi_bridge.ino</code>）も同じSega Genesis 68000 ROMプロトコルを使用しますが（<strong>ROMの変更は不要</strong>）、<code>Pins 2, 3, 4, 5</code>を<code>digitalWrite()</code>で1ビットずつ更新するため合計約20 &mu;sかかります。Genesis本体は<code>TH</code>をLOWに落としてからわずか<strong>約1.5 &mu;s</strong>後に下位ニブルを読み取るため、v0/v1スケッチでは実機で音抜けが起きる可能性があります。<strong>1サイクル（62.5 ns）</strong>同時ポート書込に対応した1～8ページ目の<strong>v2またはv3</strong>スケッチを書き込んでください。</div><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#22",
+    "lineno": 989,
+    "col_offset": 12,
+    "end_lineno": 992,
+    "end_col_offset": 134,
+    "ja": "<div class=\"pb\"></div><h2>16. 実践組み立てガイド：ICの向き・ブレッドボード・ケーブル下準備</h2><p style=\"margin:0 0 6px 0;\">はんだ付けや電子工作が初めての方は、Sega Genesisの電源を入れる前に以下の3つの目視チェックを行ってください：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#23",
+    "lineno": 1130,
+    "col_offset": 12,
+    "end_lineno": 1143,
+    "end_col_offset": 30,
+    "ja": "<div class=\"pb\"></div><h2>18. 完全エンドツーエンド物理配線設計図（パススルー構成）</h2><p style=\"margin:0 0 4px 0;\">以下の各配線は、実物の6N138、24ピンPro Micro、180° 5-Pin DINピン配置に合わせてブレッドボードの各穴（Cols 1–24, Rows a–j）に直接挿入します：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#24",
+    "lineno": 1130,
+    "col_offset": 12,
+    "end_lineno": 1143,
+    "end_col_offset": 30,
+    "ja": "</div><table style=\"font-size:7.3pt; margin-top:4px;\"><thead><tr><th style=\"width:6%;\">手順</th><th style=\"width:24%;\">部品 / 配線</th><th style=\"width:42%;\">挿入するブレッドボードの穴</th><th style=\"width:28%;\">接続先</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>6N138 フォトカプラ</strong></td><td>中央溝を跨ぐ: Cols 4–7 (Row e ＆ Row f)</td><td>U字切り欠きを左向き（Pins 1–4下、5–8上）。</td></tr><tr><td><strong>2</strong></td><td><strong>5V Pro Micro (24-Pin)</strong></td><td>中央溝を跨ぐ: Cols 12–23 (Row e ＆ Row f)</td><td>USBポートを左向き（Col 12）。</td></tr><tr><td><strong>3</strong></td><td><strong>MIDI 入力部品</strong></td><td>220Ω: Col 1,i &rarr; Col 5,i | 1N4148: Col 5,h &rarr; Col 6,h</td><td>1N4148の帯はCol 5側（Pin 2 Anode）。</td></tr><tr><td><strong>4</strong></td><td><strong>5-Pin DIN MIDI 配線</strong></td><td>内側Pin 4 [ORG] &rarr; Col 1,j | 内側Pin 5 [BLU] &rarr; Col 6,j</td><td>絶縁MIDIループを下側Pins 2 &amp; 3へ入力。</td></tr><tr><td><strong>5</strong></td><td><strong>電源 ＆ RX ジャンパ</strong></td><td>RED: +5V(4)&rarr;4,a, +5V(9)&rarr;9,a, +5V(12)&rarr;15,j | BLK: 7,a&rarr;GND(8), 14,a&rarr;GND(11) | 4.7kΩ: 6,c&rarr;9,c | GRN: 6,d&rarr;13,d (RX1)</td><td>上側Pins 8 &amp; 5に給電し、Pin 6出力をRX1へ送信。</td></tr><tr><td><strong>6</strong></td><td><strong>Genesis DE-9 ケーブル</strong></td><td>1[ORG]&rarr;16,j | 2[YEL]&rarr;17,j | 3[GRN]&rarr;18,j | 4[BLU]&rarr;19,j | 5[RED]&rarr;+5V(24) | 6[PRP]&rarr;20,a | 7[CYN]&rarr;21,a | 8[BLK]&rarr;GND(24) | 9[PNK]&rarr;22,a</td><td>Genesis Port 2の全9ピンを接続！</td></tr></tbody></table>",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#25",
+    "lineno": 1324,
+    "col_offset": 12,
+    "end_lineno": 1339,
+    "end_col_offset": 280,
+    "ja": "<div class=\"pb\"></div><h2>19. 廃材・予算ゼロ活用ガイド（不用電子機器からの部品取り）</h2><p style=\"margin:0 0 6px 0;\">近所に電子部品店がなくても大丈夫です。このアダプタに必要な受動部品のほとんどは、廃棄PCやプリンタ、LANケーブルから無料で取り出せます：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#26",
+    "lineno": 1324,
+    "col_offset": 12,
+    "end_lineno": 1339,
+    "end_col_offset": 280,
+    "ja": "</div><table style=\"font-size:7.8pt; margin-top:8px;\"><thead><tr><th style=\"width:22%;\">必要な部品</th><th style=\"width:38%;\">無料で入手できる場所</th><th style=\"width:40%;\">取り外しとテストのコツ</th></tr></thead><tbody><tr><td><strong>6N138 / 6N137 フォトカプラ</strong></td><td>壊れたATX PC電源、レーザープリンタ、CNC/モーター制御基板、故障オーディオ機器。</td><td>はんだ吸取線やスッカーを使い、ICの足を加熱しすぎないように外します。</td></tr><tr><td><strong>5-Pin DIN ジャック / コード</strong></td><td>1980～90年代AT互換機基板、旧型キーボード、ヴィンテージステレオ用DINケーブル。</td><td>テスターでPin 4とPin 5（中央Pin 2の両隣の内側2ピン）の導通を確認します。</td></tr><tr><td><strong>1N4148 スイッチングダイオード</strong></td><td>不要なルーター、DVDプレーヤー、PCマザーボード、キーボード基板。</td><td>片端に黒いカソード帯がある小型オレンジ/透明ガラス管ダイオードです。</td></tr><tr><td><strong>1N5817 ショットキーダイオード</strong></td><td>ATX電源の5V待機回路、USBハブ、DC-DC降圧コンバータ基板。</td><td>1N5817/1N5819ショットキーダイオードならPico VBUSに使用可能（順方向降下約0.2V）。</td></tr><tr><td><strong>単線ジャンパワイヤ</strong></td><td>廃棄CAT5 / CAT5e / CAT6 LANケーブル、または単線電話線。</td><td>1本のLANケーブルに8色の24 AWG単線が入っており、本書の配線色と一致します！</td></tr><tr><td><strong>Genesis DE-9 プラグ</strong></td><td>故障したサードパーティ製Genesis / Atari / Master System用コード。</td><td>PC用シリアルDB9シェルは幅が広く入らないため、必ずゲーム機用モールドプラグを使います。</td></tr></tbody></table><div class=\"box\" style=\"margin-top:8px;\"><strong>オープンハードウェア理念（「すべてのソフトウェアと回路図は自由であるべきだ」）：</strong><br/>本ガイドのすべての回路図、ファームウェアスケッチ、68000ドライバは制限なくレジスタレベルまで公開されており、廃材パーツとはんだごてがあれば誰でも自由に製作・修理・共有できます。</div>",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#27",
+    "lineno": 1363,
+    "col_offset": 12,
+    "end_lineno": 1376,
+    "end_col_offset": 30,
+    "ja": "<div class=\"pb\"></div><h2>20. ブレッドボード不要「デッドバグ」空中配線設計図（バンカー方式）</h2><p style=\"margin:0 0 4px 0;\">ブレッドボードやユニバーサル基板がない場合は、この6ステップの配線図に従い、部品の足同士と基板スルーホールを直接はんだ付けできます：</p><div class=\"svg-wrap\">",
+    "trans": ""
+  },
+  {
+    "id": "build_genesis_midi_diy_build_guide_ja.py#28",
+    "lineno": 1363,
+    "col_offset": 12,
+    "end_lineno": 1376,
+    "end_col_offset": 30,
+    "ja": "</div><table style=\"font-size:7.3pt; margin-top:4px;\"><thead><tr><th style=\"width:6%;\">手順</th><th style=\"width:24%;\">部品 / 配線</th><th style=\"width:42%;\">足同士・スルーホールのはんだ付け箇所</th><th style=\"width:28%;\">絶縁と向きの確認</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>6N138を仰向きにする</strong></td><td>ICの背面を下にして置き（足を上向き）、U字切り欠きを左側に向けます。</td><td>上列 = Pins 1–4、下列 = Pins 8–5。</td></tr><tr><td><strong>2</strong></td><td><strong>1N4148 ＆ 4.7kΩ を足に直付け</strong></td><td>上列Legs 2と3の間に1N4148、下列Legs 8と6の間に4.7kΩをはんだ付けします。</td><td>1N4148の帯はLeg 2側。4.7kΩの足に被覆チューブを被せます！</td></tr><tr><td><strong>3</strong></td><td><strong>5-Pin DIN MIDI 入力</strong></td><td>内側Pin 4 [ORG] &rarr; 220Ω &rarr; 上列Leg 2 | 内側Pin 5 [BLU] &rarr; 上列Leg 3。</td><td>220Ω抵抗本体にCAT5外被チューブを被せます。</td></tr><tr><td><strong>4</strong></td><td><strong>6N138 &rarr; Pro Micro (3本)</strong></td><td>RED: Leg 8 &rarr; Pro Micro VCC | GRN: Leg 6 &rarr; RX1 (Pin 0) | BLK: Leg 5 &rarr; GND。</td><td>配線先端を予備はんだしてPro Microの穴に挿入します。</td></tr><tr><td><strong>5</strong></td><td><strong>Genesis DE-9 データ (7本)</strong></td><td>1[ORG]&rarr;A3 | 2[YEL]&rarr;A2 | 3[GRN]&rarr;A1 | 4[BLU]&rarr;A0 | 6[PRP]&rarr;D6 | 7[CYN]&rarr;D7 | 9[PNK]&rarr;D8</td><td>A3..A0は下辺、D6..D8は上辺のパッドに接続します。</td></tr><tr><td><strong>6</strong></td><td><strong>Genesis 電源と樹脂封止</strong></td><td>DE-9 Pin 5 [RED] &rarr; Leg 8 (+5V分岐) | DE-9 Pin 8 [BLK] &rarr; Leg 5 (GND分岐)。</td><td>短絡がないことを確認後、ろうやホットボンドで固定します！</td></tr></tbody></table>",
+    "trans": ""
+  }
+]

@@ -1,6 +1,8 @@
 CC0 1.0 Public Domain — Sega Mega Drive / Genesis 68000 + Z80 + YM2612 Music Theory & Synth Workstation ROM (12t429.bin), Python ROM/PDF Generator, and SonTools v3.1 40Mb SSF2 Disassembler.
 
-• Direct ROM Download (12t429.bin / 256 KB): Song/practice/programs_and_scripts/12t429.bin <img width="80" height="60" alt="screenshot" src="https://github.com/user-attachments/assets/a55512ea-928e-452c-b872-ea8805ae8c37" />
+• Direct ROM Download (12t429.bin / 256 KB): Song/practice/programs_and_scripts/12t429.bin
+
+<img width="80" height="60" alt="screenshot" src="https://github.com/user-attachments/assets/a55512ea-928e-452c-b872-ea8805ae8c37" />
 
 
 • Python ROM & Book Generator: Song/practice/programs_and_scripts/generate_12_tone_torus-v429-cc0.py
@@ -196,7 +198,11 @@ analyze_mapper_writes()
 
 
 <img width="800" height="600" alt="screenshot" src="https://github.com/user-attachments/assets/a55512ea-928e-452c-b872-ea8805ae8c37" />
+
 <img width="800" height="600" alt="screenshot2" src="https://github.com/user-attachments/assets/7546879c-1d84-4911-941f-a94ab7ef8f72" />
+
 <img width="800" height="600" alt="screenshot3" src="https://github.com/user-attachments/assets/a812132c-ab3b-4092-b599-1b53e5984cba" />
+
 <img width="800" height="600" alt="screenshot5" src="https://github.com/user-attachments/assets/88b8c1bd-2822-4bc1-9644-3f90b9e2b39e" />
+
 <img width="800" height="600" alt="screenshot7" src="https://github.com/user-attachments/assets/1468b8be-aeca-4a3f-938c-7936ae77b279" />

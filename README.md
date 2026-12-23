@@ -164,7 +164,20 @@ comment_str = "BANK SWITCH TRIGGERED FOR SLOT: {} (Value: {})".form
 at(reg_name, bank_val)
 ins.setComment(ins.PLATE_COMMENT, comment_str)
 analyze_mapper_writes()
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+CC0 1.0 Public Domain — Sega Mega Drive / Genesis 68000 + Z80 + YM2612 Music Theory & Synth Workstation ROM (12t429.bin), Python ROM/PDF Generator, and SonTools v3.1 40Mb SSF2 Disassembler.
+• Direct ROM Download (12t429.bin / 256 KB): Song/practice/programs_and_scripts/12t429.bin
+• Python ROM & Book Generator: Song/practice/programs_and_scripts/generate_12_tone_torus-v429-cc0.py
+• Full Release (ROM, SonTools v3.1, PDF Grimoires & Manuals): sontools_3_1__songs__rom__practice__manuals
+
+Language	Quick Summary & Downloads
+日本語 (Japanese)
+	メガドライブ実機対応 FM/PCMシンセ＆音楽理論ROM (12t429.bin)・Pythonジェネレータ・日本語版9Pマニュアル4種（丁寧語・カジュアル・あたい最強モデル・古典文語体）はリリースページからダウンロードできます。
+Deutsch (German)
+	Quelloffene (CC0) FM/PCM-Synthesizer- & Musiktheorie-ROM (12t429.bin) für das Sega Mega Drive (YM2612 + Z80 + M68K, Rameau 1726 / Scala .scl, 16-Kanal-MIDI). Alle Dateien auf der Release-Seite.
+Русский (Russian)
+	Открытая (CC0) FM/PCM-синтезаторная и музыкально-теоретическая рабочая станция (12t429.bin) для Sega Mega Drive (YM2612 .tfi/.wopn, Z80 37,6 кГц WAV, дизассемблер SSF2 SonTools v3.1). Скачать на странице релиза.
 
 
 <img width="800" height="600" alt="screenshot" src="https://github.com/user-attachments/assets/a55512ea-928e-452c-b872-ea8805ae8c37" />

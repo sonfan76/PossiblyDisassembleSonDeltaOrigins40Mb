@@ -4,14 +4,15 @@
 # ; Self-contained ALSA MIDI + Dual-Genesis RAM Link Bridge (Zero external .py)
 # ;
 # ; Usage:
-# ;   ./dual_genesis_studio.py                  # Dual-Genesis (Newest ROM)
+# ;   ./dual_genesis_studio.py                  # Dual-Genesis (Newest ROM, 6-V POLY Slave)
+# ;   ./dual_genesis_studio.py --slave-5v       # Dual-Genesis (Legacy 5-V POLY + DAC Slave)
 # ;   ./dual_genesis_studio.py --solo           # Solo-Genesis (Newest ROM)
 # ;   ./dual_genesis_studio.py my_rom.bin       # Dual-Genesis (Specific ROM)
 # ;   ./dual_genesis_studio.py --solo my.bin    # Solo-Genesis (Specific ROM)
 # ;-----------------------------------------------------------------------------
 # ; 1. WINDOW ROLES (Settings -> Mode + Start -> Page 3 -> LINK ROLE):
-# ;    - Window 1 (opens first)  -> SLAVE (RX)      [SLAV]
-# ;    - Window 2 (opens second) -> MASTER (TX)     [MSTR] (10-11 voice poly)
+# ;    - Window 1 (opens first)  -> SLAVE (RX)      [SLAV] (defaults to 6-V POLY)
+# ;    - Window 2 (opens second) -> MASTER (TX)     [MSTR] (12-voice poly w/ 6-V Slave)
 # ;                              or MASTER UNISON   [UNIS] (dual-synth layer)
 # ;-----------------------------------------------------------------------------
 # ; 2. ONE-TIME ROOT SETUP (Devuan / eudev):
@@ -104,7 +105,9 @@ def find_ram_base(pid, sig_bytes, sig_offset, check_offset=None, check_magic=Non
             pass
         time.sleep(0.15)
     raise RuntimeError(f"Timed out locating Genesis Work RAM in BlastEm PID {pid}")
-def run_dual_link(master_pid, slave_pid, stop_evt, auto_role=1, link_src=1):
+
+
+def run_dual_link(master_pid, slave_pid, stop_evt, auto_role=1, link_src=1, slave_poly6=True):
     try:
         mm, mb = find_ram_base(master_pid, (b"\x3C\x5A", b"\x5A\x3C"), 0x0154, 0x0222, (b"LN", b"NL"))
         sm, sb = find_ram_base(slave_pid, (b"\x3C\x5A", b"\x5A\x3C"), 0x0154, 0x0222, (b"LN", b"NL"))
@@ -119,11 +122,21 @@ def run_dual_link(master_pid, slave_pid, stop_evt, auto_role=1, link_src=1):
         mm.write(struct.pack("<H", link_src))
         sm.seek(sb + 0x0220)
         sm.write(struct.pack("<H", 3))
-        sm.seek(sb + 0x018E)
-        sm.write(struct.pack("<H", 1))
+        if slave_poly6:
+            sm.seek(sb + 0x018E)
+            sm.write(struct.pack("<H", 3))
+            sm.seek(sb + 0xAE50)
+            sm.write(struct.pack("<H", 1))
+            slv_mode_lbl = "6-V POLY"
+        else:
+            sm.seek(sb + 0x018E)
+            sm.write(struct.pack("<H", 1))
+            sm.seek(sb + 0xAE50)
+            sm.write(struct.pack("<H", 0))
+            slv_mode_lbl = "5-V POLY"
         role_lbl = "MASTER UNISON" if auto_role == 2 else "MASTER (TX)"
         src_lbl = ("MIDI ONLY", "ALL(MIDI+PAD)", "PAD ONLY")[link_src]
-        print(f"[LINK] Auto-configured Window 1=SLAVE (RX), Window 2={role_lbl} [{src_lbl}]")
+        print(f"[LINK] Auto-configured Window 1=SLAVE (RX, {slv_mode_lbl}), Window 2={role_lbl} [{src_lbl}]")
     print(f"[LINK] Linked Master PID {master_pid} <-> Slave PID {slave_pid}")
     pairs = (((mm, mb), (sm, sb)), ((sm, sb), (mm, mb)))
     while not stop_evt.is_set():
@@ -240,6 +253,7 @@ def main():
     parser.add_argument("--unison", action="store_true", help="Auto-set Window 2 to MASTER UNISON (default: MASTER TX)")
     parser.add_argument("--midi-only", action="store_true", help="Auto-set Window 2 LINK SOURCE = MIDI ONLY (default: ALL)")
     parser.add_argument("--link-src", choices=["midi", "all", "pad"], default="all", help="Window 2 LINK SOURCE (default: all)")
+    parser.add_argument("--slave-5v", action="store_true", help="Configure Slave for legacy 5-V POLY + DAC instead of 6-V POLY")
     parser.add_argument("--no-auto-role", action="store_true", help="Leave both windows in OFF (SOLO) for manual setup")
     args = parser.parse_args()
 
@@ -277,9 +291,10 @@ def main():
 
         auto_role = 0 if args.no_auto_role else (2 if args.unison else 1)
         link_src = 0 if args.midi_only else {"midi": 0, "all": 1, "pad": 2}[args.link_src]
+        slave_poly6 = not args.slave_5v
         threading.Thread(
             target=run_dual_link,
-            args=(master_proc.pid, slave_proc.pid, stop_evt, auto_role, link_src),
+            args=(master_proc.pid, slave_proc.pid, stop_evt, auto_role, link_src, slave_poly6),
             daemon=True,
         ).start()
 

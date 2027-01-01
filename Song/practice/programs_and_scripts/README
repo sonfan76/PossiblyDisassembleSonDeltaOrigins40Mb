@@ -1,0 +1,23 @@
+# CC0 1.0 Public Domain - 12-Tone Torus & M68K Free the Software ROM
+
+Free software 12-tone pitch-class torus explorer, live multi-engine FM/PSG/PCM
+synthesizer, and music theory manual generator for Sega Mega Drive / Genesis
+hardware (MC68000).
+
+## Build from Source (100% Free Software Toolchain)
+
+- Build the ROM binary (`12t438.bin`) using GNU Binutils (`binutils-m68k-linux-gnu`):
+  make
+
+- Regenerate the 68000 assembly source (`12t438.asm`) or dual-console slave stub:
+  make regen-asm
+  make regen-asm-album
+  make slave-stub
+
+- Generate the PDF music theory grimoire (140-page compact, 787-page full atlas, or POD):
+  make docs
+  make docs-full
+  make docs-pod
+
+- Run in BlastEm:
+  blastem 12t438.bin

@@ -1,0 +1,125 @@
+================================================================================
+12-TONE TORUS & M68K FREE THE SOFTWARE ROM (v438) — USER & BUILD MANUAL
+Dedicated to the Public Domain under CC0 1.0 Universal
+================================================================================
+
+1. OVERVIEW & HARDWARE ARCHITECTURE
+--------------------------------------------------------------------------------
+12-Tone Torus is a free software 68000 assembly synthesizer, real-time 12-tone
+pitch-class torus visualizer, chord/scale detector, and music theory compendium
+generator for Sega Mega Drive / Genesis hardware (or free emulators such as
+BlastEm).
+
+Sound & Coprocessor Engines:
+- [GTR] FM Slot 1: Yamaha YM2612 4-operator FM (Voices 1-5), 40 built-in CC0
+  patches (00..39), WOPN2 GM bank support (128..255), .tfi bank support (512+),
+  and 128 writable RAM USR slots ($FF0300..$FF1DFF).
+- [PNO] FM Slot 2: Independent YM2612 FM slot with dedicated octave and warp.
+- [PCM] Z80 ~37.6 kHz Wavetable DAC: Cycle-accurate Z80 driver playing 1,024-byte
+  4-cycle waveforms (WAV 00..16 built-in CC0 + external .wav + 31 RAM USR slots).
+- SN76489 PSG: 11-mode square-wave sub-octave/harmony layer + noise drums.
+- Dual-Temperament & Master Pitch: Real-time switching between 12-TET and
+  Rameau 1726 historical temperament across 440 Hz, 432 Hz, 444 Hz, and 415 Hz.
+
+
+2. DUAL 6-BUTTON CONTROLLER & EMULATOR KEYMAP (BLASTEM / KEGA)
+--------------------------------------------------------------------------------
+Controller 1 (Port 1 / Sub-Port 1A):
+- D-Pad Left / Right     [Arrow L/R]   : Cycle 60 scales (or Playbook steps)
+- D-Pad Up / Down        [Arrow U/D]   : +/-7 scale jump or 80 Playbook recipes
+- A (short press)        [A]           : Cycle active slot [GTR] -> [PNO] -> [PCM]
+- A + Left / Right       [A + L/R]     : Patch / Wavetable +/-1
+- A + Up / Down          [A + U/D]     : Patch / Wavetable +/-10
+- B (short press)        [S]           : Advance Root Key [C]..[B]
+- B / C (hold on note)   [S / D]       : Pitch Bend (+3 st on B / -6 st on C)
+- C (in Guitar Atlas)    [D]           : Cycle 6-STR / 8-STR / 5-BASS / 4-BASS
+- X / Y / Z              [Q / W / E]   : Play Scale Degrees 1, 2, 3
+- START                  [Enter]       : Play / Stop Scale Run sequencer
+- MODE (hold)            [F]           : Hardware Whammy LFO vibrato (+U/D depth)
+- MODE + START           [F + Enter]   : Open / Close 4-Page Settings Overlay
+- MODE + Pad 2 L/R       [F + Num 7/9] : Cycle 11 SN76489 PSG harmony layers
+- MODE + Pad 2 U/D       [F + Num 8/2] : Cycle Stereo Delay (OFF/CHOR/SLAP/LONG)
+
+Controller 2 (Port 2 / Sub-Port 1B via Team Player):
+- D-Pad Up / Down        [Num 8 / 2]   : Shift active slot octave (OCT:1..OCT:7)
+- D-Pad Left / Right     [Num 7 / 9]   : Cycle 14 Play / Arpeggiator modes
+- A / B / C              [Num 1/2/3]   : Play Scale Degrees 4, 5, 6
+- X / Y / Z              [Num 4/5/6]   : Play Scale Degrees 7, 8, 9
+- START                  [Num Enter]   : Cycle Master Pitch (440/432/444/415 Hz)
+- MODE                   [Num +]       : Cycle 6 Z80 808 drum grooves (hold=OFF)
+
+
+3. PLAY MODES & BUILT-IN WORKSTATION EDITORS
+--------------------------------------------------------------------------------
+14 Play & Arpeggio Modes (Pad 2 Left/Right):
+  [POLY]  3-voice polyphonic FM        [LEGA]  Monophonic portamento glide
+  [HARM]  Lead + diatonic harmony      [DUAL]  [GTR]+[PNO] detuned unison
+  [DUAL+] [GTR] + 6-frame [PNO] bloom  [TRIPL] [GTR]+[PNO]+[PCM] unison
+  [TRPL+] 3-stage bloom (0f/+6f/+12f)  [P+ARP] [GTR] chord + [PNO] arp
+  [D+ARP] [GTR]+[PNO] unison arp       [T+ARP] 3-layer [GTR]+[PNO]+[PCM] arp
+  [T+HRM] 3-layer unison + harmony     [TARPH] Triple harmonized arp
+  [ARPH]  Single-slot harmonized arp   [ARP]   Single-slot arpeggiator
+
+4-Page Settings Overlay (MODE + START):
+- PAGE 1 (22 rows): Harm Int, Arp Pattern, Voice Detune, Auto/LFO Vibrato,
+  Ring Chime, PCM Delay/Prio/Tune K, PAL 60Hz, Stereo Pan, Temperament (12-TET
+  vs Rameau 1726), Temp Key, Root Color, Visual Mode, Nut Bar, GTR/PNO Warp,
+  Scale Order, Menu A Btn, P1 A/B/C (-3 notes mode), Ext Inst, [RESET ALL].
+- PAGE 2 (15 rows): 8 CRAM Color Themes, MIDI Mode (SYNTH / 5-VOICE / GM MULTI),
+  MIDI Keys (Chromatic / Scale Lock / White->Scale), Port 2 Mode (MIDI LOCKED),
+  7 Sustain/Latch engines (CC64, Sostenuto, 1-Note, Chord, Add, Toggle),
+  Latch Cap, MIDI Chan, GM Patch/Bank/Drums/CC7/CC10/Velocity, [SCALE DETECT].
+- PAGE 3 (19 rows): Nut Color, Root Step, Dual-Console Link Role (MASTER TX /
+  MASTER UNISON / SLAVE RX), Link Source, Port 1 Team Player mode, Exp Port Link,
+  Fretboard (Flat/Scalloped), Piano Keys, Fret Color, Play Hilite, Note Match,
+  Scale Dots (Blind mode), Fret Nums, Scale Run pattern/speed/octaves/loop/gate.
+- INST TAB: 3 rolling drums (GTR, PNO, PCM) + launchers for:
+  * GUITAR ATLAS : Vertical 24-fret fretboard + 2-octave piano roll visualizer.
+  * FM SYNTH ED  : Real-time 4-op YM2612 editor (ALG 0..7, FB, OP1..OP4 matrix).
+  * WAV SYNTH ED : 304x120 Z80 oscilloscope, 10 shapers, 17 DSP ops, 10 gens.
+
+
+4. DIY HARDWARE MIDI ADAPTER & DUAL-CONSOLE LINK PINOUTS (PORT 2 DE-9)
+--------------------------------------------------------------------------------
+Sega Genesis Port 2 (Female DE-9, looking into plug holes):
+  Pin 1: D0 (Bit 0/4)   Pin 2: D1 (Bit 1/5)   Pin 3: D2 (Bit 2/6)
+  Pin 4: D3 (Bit 3/7)   Pin 5: +5V Out (100mA max)
+  Pin 6: TL (Tie GND)   Pin 7: TH (Clock from Genesis, 5V)
+  Pin 8: GND            Pin 9: TR (0 = Ready)
+
+Option A — 5V Pro Micro / Arduino Nano (5-Pin DIN MIDI IN, 1-cycle port write):
+- 5-Pin DIN Pin 4 -> 220 ohm resistor -> 6N138 Pin 2 (Anode)
+- 5-Pin DIN Pin 5 -> 6N138 Pin 3 (Cathode); 1N4148 across Pins 2 & 3 (band on 2)
+- 6N138 Pin 8 -> +5V; Pin 5 -> GND; Pin 6 -> MCU RX1 (with 4.7k pull-up to +5V)
+- Pro Micro A3..A0 -> Genesis Pins 1..4 (D0..D3); Pin 6 -> Pin 6 (TL);
+  Pin 7 -> Pin 7 (TH); Pin 8 -> Pin 8 (TR); VCC -> Pin 5 (+5V); GND -> Pin 8.
+  WARNING: Disconnect Genesis Pin 5 (+5V) before plugging MCU into PC USB!
+
+Option B — Raspberry Pi Pico RP2040 (USB MIDI Host + Optional 5-Pin DIN, 3.3V):
+- MANDATORY 3.3V PROTECTION:
+  1. Genesis Pin 7 (TH, 5V) -> 1.8k resistor -> GP7 -> 3.3k resistor -> GND.
+  2. Genesis Pin 5 (+5V) -> 1N5817 Schottky diode (band toward Pico) -> VBUS.
+- GP2..GP5 -> Genesis Pins 1..4 (D0..D3); GP6 -> Pin 6 (TL); GP8 -> Pin 9 (TR).
+
+Dual-Genesis 11-Voice Link (Port 2 Crossover Cable):
+- Cross Pin 1 (TX) <-> Pin 2 (RX) and connect Pin 8 (GND) <-> Pin 8 (GND).
+- NEVER connect Pin 5 (+5V) between two powered Sega Genesis consoles!
+- Set Master Page 3 LINK ROLE = MASTER (TX) and Slave LINK ROLE = SLAVE (RX).
+
+
+5. BUILDING FROM SOURCE (100% FREE SOFTWARE TOOLCHAIN)
+--------------------------------------------------------------------------------
+Dependencies:
+- GNU Binutils for M68K (`binutils-m68k-linux-gnu`: `as`, `ld`, `objcopy`)
+- Python 3 + WeasyPrint (for regenerating assembly and rendering PDF manuals)
+
+Makefile Targets:
+- make                 : Assemble & link 256 KiB ROM (`12t438.bin`) via GNU tools
+- make regen-asm       : Regenerate `12t438.asm` (synth/theory engine only)
+- make regen-asm-album : Regenerate `12t438.asm` with built-in chiptune album
+- make slave-stub      : Generate 32 KiB 2nd-console DE-9 link slave stub
+- make docs            : Render 140-page compact PDF music theory grimoire
+- make docs-full       : Render 787-page full vertical fretboard atlas PDF
+- make docs-pod        : Render print-on-demand paperback interior + cover PDFs
+- make clean           : Remove generated object, binary, linker, and PDF files
+================================================================================
